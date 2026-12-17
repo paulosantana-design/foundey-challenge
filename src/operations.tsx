@@ -419,7 +419,7 @@ export function Operations() {
                       href={site + s.path + "/"}
                     >
                       <div className="between">
-                        <h3><s.icon size={17} aria-hidden="true" />
+                        <h3><s.icon size={15} aria-hidden="true" />
                         {s.label === "Team comms"
                           ? "Team updates"
                           : s.label === "Orders"
@@ -431,16 +431,7 @@ export function Operations() {
                       <div className="summaryMetric">
                         <strong>{sample.length}</strong>
                       </div>
-                      <p>
-                        {
-                          {
-                            notifications: "Compliance and dock schedules",
-                            orders: "Payment, packing and shipping",
-                            "recent-activity": "Packing, labels and pickups",
-                            "team-comms": "Client escalations and handoffs",
-                          }[s.path]
-                        }
-                      </p>
+
                     </a>
                   );
                 })}

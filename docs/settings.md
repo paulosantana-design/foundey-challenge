@@ -45,3 +45,7 @@ Paulo refined the card metric to show the number alone. The heading identifies t
 After Paulo questioned the card order, the dashboard follows the operator’s workflow: Order tasks for execution, Notifications for exceptions, Team updates for coordination and Recent activity for history. Keyboard and mobile reading order follow the same sequence.
 
 Paulo flagged uneven space inside the task scope switch. Each option sizes to its icon and label with equal horizontal padding. The search field uses a neutral border on focus after Paulo flagged the orange outer ring.
+
+Paulo clarified that the alignment reference is the Tasks panel. Measure 12px from its outer top and right edges to the scope control and align the right edge of Actions buttons to it. The 24px panel radius steps down to 12px on the controls and 8px on the selected option. Summary cards now use a quiet icon and title above the count; the explanatory line was removed.
+
+The search and profile header uses its vertical inset on all four sides: 17px on desktop and 16px on smaller screens.

@@ -62,8 +62,7 @@
 }
 .desk > header {
   border-bottom: 1px solid var(--line);
-  padding: 0 3.4vw;
-  height: 76px;
+  padding: 17px;
 }
 .desk > header .ui-search {
   width: min(410px, 75%);
@@ -206,16 +205,14 @@
   color: var(--muted);
 }
 .summary h3 {
-  font-size: 15px;
+  font-size: 13px;
+  font-weight: 500;
   display: flex;
   align-items: center;
   gap: 8px;
   margin: 0;
-  color: var(--ink);
-  letter-spacing: -0.024em;
-}
-.summary p {
-  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0;
 }
 .person .ui-badge {
   margin-left: auto;
@@ -298,8 +295,7 @@
     margin: 0;
   }
   .desk > header {
-    height: auto;
-    padding: 0 4vw 16px;
+    padding: 16px;
   }
   .desk > header .ui-search {
     width: 100%;
@@ -898,14 +894,11 @@ html:has(.reviewDrawer[open]) {
   color: var(--muted);
 }
 .summaryMetric strong {
-  font-size: 32px;
+  font-size: 38px;
   line-height: 1;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
-}
-.summary > p {
-  margin-top: 3px;
 }
 .ops .ui-table {
   min-width: 0;
@@ -948,4 +941,40 @@ html:has(.reviewDrawer[open]) {
 }
 @media (max-width: 360px) {
   .summaries { grid-template-columns: 1fr; }
+}
+
+.ops .panel:has(.taskControls) {
+  --panel-corner: 24px;
+  --control-inset: 12px;
+  --control-corner: calc(var(--panel-corner) - var(--control-inset));
+  --edge-padding: calc(var(--control-inset) - 1px);
+  border-radius: var(--panel-corner);
+}
+.ops .panel:has(.taskControls) > .panelTitle {
+  min-height: 0;
+  padding-block: var(--edge-padding);
+  padding-inline-end: var(--edge-padding);
+}
+.panel:has(.taskControls) .ui-table [data-col="Actions"],
+.ops .panel:has(.taskControls) > .queuePages {
+  padding-inline-end: var(--edge-padding);
+}
+.taskControls {
+  margin-inline-start: auto;
+  justify-content: flex-end;
+}
+.taskControls .ui-segments,
+.taskControls .ui-dropdown > button,
+.panel:has(.taskControls) td[data-col="Actions"] button {
+  border-radius: var(--control-corner);
+}
+.taskControls .ui-segments button {
+  min-height: 34px;
+}
+.taskControls .ui-segments button,
+.taskControls .ui-segments::before {
+  border-radius: calc(var(--control-corner) - 4px);
+}
+@media (max-width: 500px) {
+  .taskControls { width: 100%; }
 }

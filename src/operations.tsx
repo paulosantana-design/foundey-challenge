@@ -4,7 +4,6 @@ import {
   Avatar,
   Badge,
   Button,
-  Dialog,
   SearchField,
   SegmentedControl,
 } from "@studio/ui";
@@ -24,10 +23,10 @@ import {
   ListOrdered,
   UsersRound,
   PanelLeft,
-  CircleAlert,
 } from "lucide-react";
 import { base, page, sort, FulfillmentBrand } from "./shared";
 import "./operations.css";
+import { ReviewDrawer } from "./review-drawer";
 
 const sections = [
   { label: "Dashboard", icon: LayoutDashboard, path: "" },
@@ -554,41 +553,22 @@ export function Operations() {
           )}
         </main>
       </div>
-      <Dialog
-        open={!!chosen}
-        title={chosen?.label || "Details"}
-        onClose={() => choose(null)}
-      >
-        {chosen && (
-          <div className="details">
-            <div className="inline">
-              <Badge>{chosen.source}</Badge>
-              {!chosen.done && (
-                <Badge tone={chosen.urgent ? "danger" : "warning"}>
-                  <CircleAlert size={13} />
-                  {chosen.time}
-                </Badge>
-              )}
-            </div>
-            <p>{chosen.description}</p>
-            <div className="record">
-              Owner
-              <strong className="push">
-                {displayName(chosen.owner) || "Unassigned"}
-              </strong>
-            </div>
-            {chosen.done ? (
-              <Badge tone="success">Review complete</Badge>
-            ) : chosen.owner && chosen.owner !== me ? (
-              <Badge>Review in progress</Badge>
-            ) : (
-              <Button onClick={() => update(chosen)}>
-                {chosen.owner ? "Finish review" : "Start review"}
-              </Button>
-            )}
-          </div>
-        )}
-      </Dialog>
+      {chosen && (
+        <ReviewDrawer
+          item={chosen}
+          owner={displayName(chosen.owner)}
+          canAct={!chosen.done && (!chosen.owner || chosen.owner === me)}
+          onClose={() => choose(null)}
+          onAction={() => update(chosen)}
+          avatar={
+            chosen.owner === me ? (
+              <ProfileAvatar profile={profile} />
+            ) : chosen.owner ? (
+              <Avatar name={chosen.owner} size="small" />
+            ) : undefined
+          }
+        />
+      )}
       <div role="status" className={notice ? "toast" : ""}>
         {notice}
       </div>

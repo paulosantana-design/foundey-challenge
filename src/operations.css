@@ -617,3 +617,163 @@
     grid-column: auto;
   }
 }
+
+.reviewDrawer {
+  position: fixed;
+  inset: 12px 12px 12px auto;
+  width: min(470px, calc(100% - 24px));
+  height: calc(100dvh - 24px);
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 12px 48px #0002;
+}
+.reviewDrawer[open] {
+  transform: translateX(0);
+  transition: transform 0.46s cubic-bezier(0.18, 0.76, 0.2, 1);
+}
+@starting-style {
+  .reviewDrawer[open] {
+    transform: translateX(calc(100% + 16px));
+  }
+}
+.reviewDrawer[open].leaving {
+  transform: translateX(calc(100% + 16px));
+  transition: transform 0.31s cubic-bezier(0.4, 0, 0.75, 0.4);
+}
+.reviewDrawer::backdrop {
+  background: #14141150;
+  animation: reviewDim 0.4s ease-out both;
+}
+.reviewDrawer.leaving::backdrop {
+  animation: reviewUndim 0.3s ease both;
+}
+@keyframes reviewDim {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes reviewUndim {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+html:has(.reviewDrawer[open]) {
+  overflow: hidden;
+}
+.reviewLayout {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.reviewLayout header,
+.reviewBody,
+.reviewLayout footer {
+  padding: 22px clamp(18px, 3vw, 30px);
+}
+.reviewLayout header {
+  border-bottom: 1px solid var(--line);
+}
+.reviewSource {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+.reviewLayout h2 {
+  margin: 8px 0 16px;
+  font-size: clamp(22px, 3vw, 29px);
+  letter-spacing: -0.045em;
+}
+.reviewBody {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.reviewBody h3 {
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+.reviewBody p,
+.reviewBody li {
+  font-size: 15px;
+  line-height: 1.55;
+}
+.reviewBody dl {
+  margin: 24px 0;
+  padding: 8px 0;
+  border-block: 1px solid var(--line);
+}
+.reviewBody dl > div,
+.reviewBody dt,
+.reviewBody dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.reviewBody dl > div {
+  justify-content: space-between;
+  min-height: 44px;
+}
+.reviewBody dt,
+.reviewLayout footer p {
+  color: var(--muted);
+}
+.reviewBody dd {
+  margin: 0;
+  font-weight: 550;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.reviewBody ol {
+  padding-left: 23px;
+  margin: 0;
+}
+.reviewBody li {
+  padding-left: 5px;
+  margin: 10px 0;
+}
+.reviewBody li::marker {
+  color: var(--muted);
+  font-size: 13px;
+}
+.reviewLayout footer {
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 15px;
+}
+.reviewLayout footer p {
+  margin-right: auto;
+  font-size: 13px;
+  max-width: 22ch;
+}
+.reviewLayout footer button {
+  flex: none;
+}
+@media (max-width: 500px) {
+  .reviewDrawer {
+    inset: 6px 6px 6px auto;
+    height: calc(100dvh - 12px);
+    width: calc(100% - 12px);
+    border-radius: 18px;
+  }
+  .reviewLayout footer {
+    padding-block: 16px;
+    flex-wrap: wrap;
+  }
+  .reviewLayout footer p {
+    max-width: none;
+  }
+}

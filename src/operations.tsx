@@ -1,3 +1,4 @@
+import { Account, ProfileAvatar, loadProfile } from "./account";
 import { useState, useEffect } from "react";
 import {
   Avatar,
@@ -6,7 +7,6 @@ import {
   Dialog,
   SearchField,
   SegmentedControl,
-  Switch,
 } from "@studio/ui";
 import {
   Activity,
@@ -26,7 +26,7 @@ import {
   PanelLeft,
   CircleAlert,
 } from "lucide-react";
-import { base, page, sort, Theme, FulfillmentBrand } from "./shared";
+import { base, page, sort, FulfillmentBrand } from "./shared";
 import "./operations.css";
 
 const sections = [
@@ -111,6 +111,12 @@ const roles = [
   { label: "Team", icon: UsersRound },
 ];
 export function Operations() {
+  const [profile, setProfile] = useState(loadProfile);
+  const displayName = (id?: string) =>
+    id === me ? profile.first + " " + profile.last : id;
+  const [theme, setTheme] = useState(
+    () => localStorage.getItem("foundey-challenge-theme") || "light",
+  );
   const current =
     sections.find((s) => s.path === (page[1] || "")) || sections[0];
   const [drawer, setDrawer] = useState(false),
@@ -137,19 +143,23 @@ export function Operations() {
   const match = query.trim().toLowerCase();
   const found = sort(
     shift.items.filter((i) =>
-      [i.label, i.description, i.source, i.owner]
+      [i.label, i.description, i.source, displayName(i.owner)]
         .join(" ")
         .toLowerCase()
         .includes(match),
     ),
   );
-  const people = staff.filter((n) => n.toLowerCase().includes(match));
+  const people = staff.filter((n) =>
+    displayName(n)!.toLowerCase().includes(match),
+  );
   const team = role === "Team";
   function update(item: Item) {
     const done = !!item.owner;
     const change = { ...item, owner: me, done };
     const event =
-      me + (done ? " finished reviewing " : " started reviewing ") + item.label;
+      displayName(me) +
+      (done ? " finished reviewing " : " started reviewing ") +
+      item.label;
     save({
       items: shift.items.map((i) => (i === item ? change : i)),
       log: [event, ...shift.log],
@@ -186,7 +196,7 @@ export function Operations() {
             {item.done ? (
               <span>Reviewed</span>
             ) : (
-              item.owner && <span>{item.owner}</span>
+              item.owner && <span>{displayName(item.owner)}</span>
             )}
           </div>
         </div>
@@ -211,10 +221,14 @@ export function Operations() {
       const assigned = queue.filter((i) => i.owner === name);
       return (
         <div key={name} className="person">
-          <Avatar name={name} />
+          {name === me ? (
+            <ProfileAvatar profile={profile} />
+          ) : (
+            <Avatar name={name} />
+          )}
           <div>
             <strong>
-              {name}
+              {displayName(name)}
               {name === me ? " (you)" : ""}
             </strong>
             {assigned.length ? (
@@ -288,8 +302,8 @@ export function Operations() {
             href={site + "settings/"}
             aria-label="Profile settings"
           >
-            <Avatar name={me} />
-            <strong>{me}</strong>
+            <ProfileAvatar profile={profile} />
+            <strong>{displayName(me)}</strong>
           </a>
         </header>
         <main>
@@ -421,25 +435,105 @@ export function Operations() {
               ))}
             </section>
           ) : current.path === "settings" ? (
-            <section className="panel">
-              <div className="record">
-                <Avatar name={me} />
-                {me}
-              </div>
-              <div className="record">
-                Appearance <Theme />
-              </div>
-              <div className="record">
-                <Switch
-                  label="Compact rows"
-                  checked={compact}
-                  onChange={(value) => {
-                    toggle(value);
-                    localStorage.setItem(key + "-compact", String(value));
-                  }}
-                />
-              </div>
-              <div className="record">
+            <div className="settingsSheet">
+              <Account profile={profile} onSave={setProfile} />
+              <section>
+                <h2>Appearance</h2>
+                <fieldset className="densityOptions">
+                  <legend>Color theme</legend>
+                  <div>
+                    {["Dark", "Light", "System"].map((label) => {
+                      const value = label.toLowerCase();
+                      return (
+                        <label className="densityChoice" key={value}>
+                          <input
+                            type="radio"
+                            name="theme"
+                            checked={theme === value}
+                            onChange={() => {
+                              localStorage.setItem(
+                                "foundey-challenge-theme",
+                                value,
+                              );
+                              window.dispatchEvent(new Event("themechange"));
+                              setTheme(value);
+                            }}
+                          />
+                          <span
+                            className={
+                              "densitySketch themePreview " + value + "Preview"
+                            }
+                            aria-hidden="true"
+                          >
+                            <span className="miniScreen">
+                              <i />
+                              <b />
+                              <em />
+                              <em />
+                              <em />
+                            </span>
+                          </span>
+                          <span className="densityLabel">
+                            {label}
+                            <span aria-hidden="true">
+                              {theme === value && <Check size={12} />}
+                            </span>
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+                <fieldset className="densityOptions">
+                  <legend>Row density</legend>
+                  <div>
+                    {["Comfortable", "Compact"].map((label) => {
+                      const dense = label === "Compact";
+                      return (
+                        <label key={label} className="densityChoice">
+                          <input
+                            type="radio"
+                            name="density"
+                            checked={compact === dense}
+                            onChange={() => {
+                              toggle(dense);
+                              localStorage.setItem(
+                                key + "-compact",
+                                String(dense),
+                              );
+                            }}
+                          />
+                          <span
+                            aria-hidden="true"
+                            className={
+                              "densitySketch" + (dense ? " dense" : "")
+                            }
+                          >
+                            <span className="miniQueue">
+                              {[0, 1, 2, 3].map((i) => (
+                                <span key={i} className="miniRow">
+                                  <i />
+                                  <b />
+                                  <em />
+                                </span>
+                              ))}
+                            </span>
+                          </span>
+                          <span className="densityLabel">
+                            {label}
+                            <span aria-hidden="true">
+                              {compact === dense && <Check size={12} />}
+                            </span>
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+              </section>
+              <section>
+                <h2>Sample shift</h2>
+                <p>Restore the original tasks and activity for this demo.</p>
                 <Button
                   variant="secondary"
                   onClick={() => {
@@ -449,8 +543,8 @@ export function Operations() {
                 >
                   Reset sample shift
                 </Button>
-              </div>
-            </section>
+              </section>
+            </div>
           ) : (
             <section className="panel">
               {sort(shift.items.filter((i) => i.source === current.label)).map(
@@ -479,7 +573,9 @@ export function Operations() {
             <p>{chosen.description}</p>
             <div className="record">
               Owner
-              <strong className="push">{chosen.owner || "Unassigned"}</strong>
+              <strong className="push">
+                {displayName(chosen.owner) || "Unassigned"}
+              </strong>
             </div>
             {chosen.done ? (
               <Badge tone="success">Review complete</Badge>

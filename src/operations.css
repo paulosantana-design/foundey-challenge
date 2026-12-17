@@ -378,3 +378,242 @@
     margin-left: 46px;
   }
 }
+
+.settingsSheet {
+  max-width: 760px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0 clamp(18px, 3vw, 32px);
+}
+.settingsSheet section {
+  padding: 24px 0;
+}
+.settingsSheet section + section {
+  border-top: 1px dashed var(--line);
+}
+.settingsSheet h2 {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+.settingsProfile,
+.themeSetting {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.themeSetting,
+.densityOptions legend {
+  font-size: 14px;
+  font-weight: 550;
+}
+.themeSetting {
+  justify-content: space-between;
+}
+.themeSetting .ui-button {
+  border: 1px solid var(--line);
+}
+.densityOptions {
+  padding: 0;
+  margin: 20px 0 0;
+  border: 0;
+  min-width: 0;
+}
+.densityOptions legend {
+  padding: 0;
+  margin-bottom: 10px;
+}
+.densityOptions > div {
+  display: flex;
+  gap: 12px;
+}
+.densityChoice {
+  width: min(126px, 46%);
+  position: relative;
+  cursor: pointer;
+}
+.densityChoice input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.densitySketch {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--page);
+}
+.densityChoice input:checked + .densitySketch {
+  box-shadow: inset 0 0 0 1px var(--ink);
+  border-color: var(--ink);
+}
+.densityChoice input:focus-visible + .densitySketch {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.miniQueue {
+  background: var(--surface);
+  width: 76%;
+  padding: 0 6px;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.miniRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 0;
+}
+.miniRow + .miniRow {
+  border-top: 1px solid var(--line);
+}
+.dense .miniRow {
+  padding: 3px 0;
+}
+.miniRow i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--sand-8);
+}
+.miniRow b,
+.miniRow em {
+  background: var(--sand-7);
+  height: 3px;
+  width: 38%;
+  border-radius: 2px;
+}
+.miniRow:nth-child(even) b {
+  width: 28%;
+}
+.miniRow em {
+  margin-left: auto;
+  width: 12%;
+  height: 5px;
+}
+.densityLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 550;
+  margin-top: 8px;
+}
+.densityLabel span {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+.densityChoice:has(:checked) .densityLabel span {
+  background: var(--ink);
+  color: var(--surface);
+}
+.settingsSheet p {
+  margin: -8px 0 14px;
+}
+.accountFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 16px 0;
+}
+.accountFields label {
+  display: grid;
+  gap: 5px;
+  font-weight: 520;
+}
+.accountFields label:first-child {
+  grid-column: 1/-1;
+}
+.accountFields input {
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.accountSave {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.accountSave small {
+  color: var(--muted);
+}
+.themePreview {
+  --previewBg: #f7f7f5;
+  --previewPaper: #fff;
+  --previewLine: #c4c4be;
+  background: var(--previewBg);
+}
+.darkPreview {
+  --previewBg: #252524;
+  --previewPaper: #323231;
+  --previewLine: #777771;
+}
+.systemPreview {
+  background: linear-gradient(90deg, #f7f7f5 50%, #252524 50%);
+}
+.miniScreen {
+  position: relative;
+  width: 77%;
+  height: 58%;
+  border-radius: 5px;
+  border: 1px solid var(--previewLine);
+  background: var(--previewPaper);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8%;
+  padding-left: 27%;
+}
+.systemPreview .miniScreen {
+  background: linear-gradient(90deg, #fff 50%, #323231 50%);
+}
+.miniScreen i {
+  position: absolute;
+  left: 0;
+  inset-block: 0;
+  width: 23%;
+  border-right: 1px solid var(--previewLine);
+}
+.miniScreen b,
+.miniScreen em {
+  width: 75%;
+  height: 5%;
+  border-radius: 2px;
+  background: var(--previewLine);
+}
+.miniScreen b {
+  width: 45%;
+  height: 8%;
+  margin-bottom: 6%;
+}
+.densityChoice {
+  min-width: 0;
+}
+.settingsSheet .densityOptions:first-of-type {
+  margin-top: 0;
+}
+@media (max-width: 520px) {
+  .densityOptions > div {
+    gap: 8px;
+  }
+  .densityLabel {
+    font-size: 12px;
+  }
+  .accountFields {
+    grid-template-columns: 1fr;
+  }
+  .accountFields label:first-child {
+    grid-column: auto;
+  }
+}

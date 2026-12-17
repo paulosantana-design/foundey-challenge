@@ -10,7 +10,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { Button } from "@studio/ui";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 export const base = import.meta.env.BASE_URL;
 export const page = location.pathname
   .slice(base.length)
@@ -25,6 +25,16 @@ export const links = [
 ];
 export function Theme() {
   const [dark, set] = useState(document.documentElement.className === "dark");
+  useEffect(() => {
+    const observer = new MutationObserver(() =>
+      set(document.documentElement.classList.contains("dark")),
+    );
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    return () => observer.disconnect();
+  }, []);
   return (
     <Button
       variant="ghost"

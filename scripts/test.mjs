@@ -74,7 +74,12 @@ try {
         );
       if (path === "settings") {
         await click(btn("Reset sample shift"));
-        await click(p.getByRole("switch"));
+        await click(p.getByText("Compact", { exact: true }));
+        assert(
+          await p
+            .getByRole("radio", { name: "Compact", exact: true })
+            .isChecked(),
+        );
       }
     }
     await p.goto(root + "documentation/");

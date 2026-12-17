@@ -6,10 +6,19 @@
     <link rel="icon" href="%BASE_URL%mark.svg" />
     <title>Challenge · Foundey</title>
     <script>
-      document.documentElement.className =
-        localStorage.getItem("foundey-challenge-theme") === "dark"
-          ? "dark"
-          : "light";
+      const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+      function applyTheme() {
+        const preference = localStorage.getItem("foundey-challenge-theme");
+        document.documentElement.className =
+          preference === "dark" ||
+          (preference === "system" && systemTheme.matches)
+            ? "dark"
+            : "light";
+      }
+      applyTheme();
+      systemTheme.addEventListener("change", applyTheme);
+      window.addEventListener("themechange", applyTheme);
+      window.addEventListener("storage", applyTheme);
     </script>
   </head>
   <body style="margin: 0">

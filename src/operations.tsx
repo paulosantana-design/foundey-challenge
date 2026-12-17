@@ -431,16 +431,7 @@ export function Operations() {
                         <ArrowUpRight size={15} aria-hidden="true" />
                       </div>
                       <div className="summaryMetric">
-                        <strong>{sample.length}</strong>{" "}
-                        {s.path === "recent-activity"
-                          ? "events this shift"
-                          : s.path === "orders"
-                            ? "open tasks"
-                            : s.path === "notifications"
-                              ? "open alerts"
-                              : sample.length === 1
-                                ? "open update"
-                                : "open updates"}
+                        <strong>{sample.length}</strong>
                       </div>
                       <p>
                         {

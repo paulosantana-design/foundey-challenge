@@ -39,3 +39,5 @@ The Tasks toolbar places sorting on the left of the scope switch. Paulo requeste
 Paulo found the dashboard counts hard to see. Group each icon with its category title, give the count the largest type and put the explanatory line below the metric.
 
 Paulo requested standard action labels. Review starts the review flow for unassigned work. Open shows work in progress, with completion available to its owner. View details shows resolved work. The Items column and drawer describe the individual task.
+
+Paulo refined the card metric to show the number alone. The heading identifies the category and the description below provides context.

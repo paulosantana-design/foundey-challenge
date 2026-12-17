@@ -80,9 +80,7 @@ export function WorkTable({
       );
     return (
       <Button size="small" variant="secondary" onClick={() => onOpen(item)}>
-        {item.done || (item.owner && item.owner !== me)
-          ? "View details"
-          : item.action || "Review task"}
+        {item.done ? "View details" : item.owner ? "Open" : "Review"}
       </Button>
     );
   }

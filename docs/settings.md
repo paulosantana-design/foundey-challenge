@@ -32,8 +32,10 @@ Paulo found the header too dark, the scroll unnecessary and the scope switch abr
 
 Paulo referenced compact status labels with a leading dot and requested a smaller marker. Use a 5px circular dot in the label color for work status. Preserve the status text and reserve green for resolved work.
 
-Paulo revised the Actions column alignment. Keep the column pinned on the right, align its header and button boxes to the same left edge, and give all buttons the same width across pages. Left-align button labels. This supersedes the earlier right-alignment direction.
+Paulo revised the Actions column alignment. Keep the column pinned on the right, align its header and button boxes to the same left edge, and give all buttons the same width across pages. Center each label within its button. This supersedes the earlier right-alignment direction.
 
 The Tasks toolbar places sorting on the left of the scope switch. Paulo requested equal optical height and a shared centerline. In progress uses blue, Open uses neutral gray and Resolved uses green.
 
 Paulo found the dashboard counts hard to see. Group each icon with its category title, give the count the largest type and put the explanatory line below the metric.
+
+Paulo requested standard action labels. Review starts the review flow for unassigned work. Open shows work in progress, with completion available to its owner. View details shows resolved work. The Items column and drawer describe the individual task.

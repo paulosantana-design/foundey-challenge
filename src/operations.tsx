@@ -48,14 +48,12 @@ export type Item = {
   source: "Orders" | "Notifications" | "Team comms";
   time: string;
   description: string;
-  action?: string;
   urgent?: boolean;
   owner?: string;
   done?: boolean;
 };
 const initial: Item[] = [
   {
-    action: "Review payment",
     label: "Order #4821 · Payment mismatch blocking fulfillment",
     source: "Orders",
     time: "2h overdue",
@@ -64,7 +62,6 @@ const initial: Item[] = [
       "Fulfillment is on hold. The payment amount differs from the order total. Check the payment record and flag the discrepancy to billing before releasing the order.",
   },
   {
-    action: "Check filing",
     label: "Compliance alert · Annual report due",
     source: "Notifications",
     urgent: true,
@@ -74,7 +71,6 @@ const initial: Item[] = [
       "Check the filing status with the compliance team and confirm whether the annual report has been submitted.",
   },
   {
-    action: "Confirm dispatch",
     label: "Jamie flagged you in “Client escalation”",
     source: "Team comms",
     time: "Due today",
@@ -82,7 +78,6 @@ const initial: Item[] = [
       "Jamie Park asked, “Can someone confirm the next dispatch time for the client?” Check with dispatch and follow up in the thread.",
   },
   {
-    action: "Check shipping",
     label: "Order #4796 · Rush shipping requested",
     source: "Orders",
     time: "Due tomorrow",
@@ -91,7 +86,6 @@ const initial: Item[] = [
       "The customer requested rush shipping. Check the carrier cutoff before confirming an earlier dispatch.",
   },
   {
-    action: "Check slip",
     label: "Order #4833 · Check packing slip",
     source: "Orders",
     time: "Due tomorrow",
@@ -100,7 +94,6 @@ const initial: Item[] = [
     owner: "Maya Chen",
   },
   {
-    action: "Confirm dock",
     label: "Dock schedule changed",
     source: "Notifications",
     time: "Due Friday",
@@ -111,7 +104,6 @@ const initial: Item[] = [
   {
     label: "#4840 \u00b7 Address confirmation",
     source: "Orders",
-    action: "Confirm address",
     time: "1h overdue",
     owner: "Alex Morgan",
     done: false,
@@ -120,7 +112,6 @@ const initial: Item[] = [
   {
     label: "#4841 \u00b7 Carrier cutoff",
     source: "Orders",
-    action: "Check cutoff",
     time: "Due today",
     owner: "Alex Morgan",
     done: false,
@@ -130,7 +121,6 @@ const initial: Item[] = [
   {
     label: "#4842 \u00b7 Replacement label",
     source: "Orders",
-    action: "Check label",
     time: "Due today",
     owner: "Alex Morgan",
     done: false,
@@ -139,7 +129,6 @@ const initial: Item[] = [
   {
     label: "#4843 \u00b7 Split shipment",
     source: "Orders",
-    action: "Check shipment",
     time: "Due tomorrow",
     owner: "Alex Morgan",
     done: false,
@@ -148,7 +137,6 @@ const initial: Item[] = [
   {
     label: "#4844 \u00b7 Damaged carton",
     source: "Orders",
-    action: "Review damage",
     time: "Due tomorrow",
     owner: "Alex Morgan",
     done: false,
@@ -157,7 +145,6 @@ const initial: Item[] = [
   {
     label: "#4845 \u00b7 Pickup confirmation",
     source: "Orders",
-    action: "View details",
     time: "Due today",
     owner: "Alex Morgan",
     done: true,
@@ -166,7 +153,6 @@ const initial: Item[] = [
   {
     label: "#4846 \u00b7 Return inspection",
     source: "Orders",
-    action: "View details",
     time: "Due today",
     owner: "Alex Morgan",
     done: true,

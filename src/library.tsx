@@ -1,0 +1,531 @@
+import { useState, type ReactNode } from "react";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  BadgeCheck,
+  Check,
+  ChevronRight,
+  CircleUser,
+  Copy,
+  Layers,
+  List,
+  MousePointer2,
+  PanelTop,
+  Search,
+  ToggleRight,
+  Users,
+  Grid2X2,
+  Rows3,
+  Code2,
+} from "lucide-react";
+import {
+  Avatar,
+  Badge,
+  Button,
+  Dialog,
+  SearchField,
+  SegmentedControl,
+  Switch,
+  type Tone,
+} from "@studio/ui";
+import { Header, base, page, repo, sort } from "./shared";
+import "./library.css";
+
+const root = base + "design-system/";
+type Spec = {
+  name: string;
+  slug: string;
+  icon: typeof Check;
+  intro: string;
+  apply: string;
+  access: string;
+  choices: string[];
+  defaultValue: string;
+  props: string[][];
+  example: (v: string) => string;
+};
+const specs: Spec[] = [
+  {
+    name: "Avatar",
+    slug: "avatar",
+    icon: CircleUser,
+    intro: "Identify a person by their initials.",
+    apply:
+      "Use small in dense lists, medium in navigation and large on a profile. Keep the full name nearby when people share initials.",
+    access:
+      "Pass the full display name. Screen readers announce it instead of the two initials.",
+    choices: ["Large", "Medium", "Small"],
+    defaultValue: "Medium",
+    props: [
+      ["name", "string", "Required"],
+      ["size", "large | medium | small", "medium"],
+    ],
+    example: (v) => '<Avatar name="Alex Morgan" size="' + v + '" />',
+  },
+  {
+    name: "Badge",
+    slug: "badge",
+    icon: BadgeCheck,
+    intro: "Give short status labels a consistent visual weight.",
+    apply:
+      "Use neutral for categories, warning for pending work, danger for a blocker and success for a completed action.",
+    access: "Include the status in text. Keep actions in a separate Button.",
+    choices: ["Danger", "Neutral", "Success", "Warning"],
+    defaultValue: "Neutral",
+    props: [
+      ["children", "ReactNode", "Required"],
+      ["tone", "danger | neutral | success | warning", "neutral"],
+    ],
+    example: (v) => '<Badge tone="' + v + '">' + statuses[v] + "</Badge>",
+  },
+  {
+    name: "Button",
+    slug: "button",
+    icon: MousePointer2,
+    intro: "Trigger an action in the current view.",
+    apply:
+      "Use one primary action per decision. Use secondary for alternatives and ghost for low-emphasis actions. Use a link to change pages.",
+    access:
+      "Name the action with a verb. Give icon-only buttons an aria-label. Enter and Space activate the button.",
+    choices: ["Ghost", "Primary", "Secondary"],
+    defaultValue: "Primary",
+    props: [
+      ["children", "ReactNode", "Optional"],
+      ["disabled", "boolean", "false"],
+      ["onClick", "MouseEventHandler", "Optional"],
+      ["size", "medium | small", "medium"],
+      ["type", "button | reset | submit", "button"],
+      ["variant", "ghost | primary | secondary", "primary"],
+    ],
+    example: (v) =>
+      'const [saved, setSaved] = useState(false)\nreturn (\n  <Button variant="' +
+      v +
+      '" size="SIZE"DISABLED\n    onClick={() => setSaved(true)}>\n    {saved ? "Saved" : "Save changes"}\n  </Button>\n)',
+  },
+  {
+    name: "Dialog",
+    slug: "dialog",
+    icon: PanelTop,
+    intro: "Pause the current task for a focused decision.",
+    apply:
+      "Use a single clear title. Let people cancel before committing a change. Keep long workflows on a page.",
+    access:
+      "The native dialog traps focus, supports Escape and returns focus to its trigger when closed. The title provides its accessible name.",
+    choices: ["Confirmation", "Information"],
+    defaultValue: "Confirmation",
+    props: [
+      ["children", "ReactNode", "Required"],
+      ["onClose", "() => void", "Required"],
+      ["open", "boolean", "Required"],
+      ["title", "string", "Required"],
+    ],
+    example: (v) =>
+      'const [open, setOpen] = useState(false)\nreturn <>\n  <Button onClick={() => setOpen(true)}>Open dialog</Button>\n  <Dialog title="' +
+      dialogTitle(v) +
+      '" open={open}\n    onClose={() => setOpen(false)}>\n    <p>' +
+      dialogBody(v) +
+      "</p>\n    <Button onClick={() => setOpen(false)}>" +
+      dialogCTA(v) +
+      "</Button>\n  </Dialog>\n</>",
+  },
+  {
+    name: "Search field",
+    slug: "search-field",
+    icon: Search,
+    intro: "Filter a collection with a text query.",
+    apply:
+      "Name the searchable content in the label. Filter results as the query changes and show a helpful empty state if nothing matches.",
+    access:
+      "Clearing the field restores input focus. Announce result counts in the consuming view when filtering a long list.",
+    choices: ["Disabled", "Empty", "Filled"],
+    defaultValue: "Empty",
+    props: [
+      ["disabled", "boolean", "false"],
+      ["label", "string", "Required"],
+      ["onChange", "(value: string) => void", "Required"],
+      ["value", "string", "Required"],
+    ],
+    example: (v) =>
+      'const [query, setQuery] = useState("' +
+      (v === "filled" ? "Alex" : "") +
+      '")\nreturn (\n  <SearchField label="Search people" value={query}\n    onChange={setQuery}' +
+      (v === "disabled" ? " disabled" : "") +
+      " />\n)",
+  },
+  {
+    name: "Segmented control",
+    slug: "segmented-control",
+    icon: Layers,
+    intro: "Switch between related views in the same space.",
+    apply:
+      "Use a short set of mutually exclusive choices. Each label must be unique and match the value passed by the parent.",
+    access:
+      "Label the group and pair every icon with visible text. Each button announces its pressed state.",
+    choices: ["Three options", "Two options"],
+    defaultValue: "Two options",
+    props: [
+      ["label", "string", "Required"],
+      ["onChange", "(value: string) => void", "Required"],
+      ["options", "{ icon, label }[]", "Required"],
+      ["value", "string", "Required"],
+    ],
+    example: (v) =>
+      'const [view, setView] = useState("List")\nreturn (\n  <SegmentedControl label="View" value={view}\n    onChange={setView} options={[\n      { label: "Grid", icon: Grid2X2 },\n      { label: "List", icon: List },' +
+      (v === "three options" ? '\n      { label: "Team", icon: Users },' : "") +
+      "\n    ]} />\n)",
+  },
+  {
+    name: "Switch",
+    slug: "switch",
+    icon: ToggleRight,
+    intro: "Turn a persistent preference on or off immediately.",
+    apply:
+      "Name the setting, keep the label stable, and apply changes instantly. Save the value in the host application.",
+    access:
+      "Use Space to toggle. The switch exposes its checked state and the entire label is clickable.",
+    choices: ["Off", "On"],
+    defaultValue: "Off",
+    props: [
+      ["checked", "boolean", "Required"],
+      ["label", "string", "Required"],
+      ["onChange", "(value: boolean) => void", "Required"],
+    ],
+    example: (v) =>
+      "const [compact, setCompact] = useState(" +
+      (v === "on") +
+      ')\nreturn (\n  <Switch label="Compact rows" checked={compact}\n    onChange={setCompact} />\n)',
+  },
+];
+const statuses: Record<string, string> = {
+  neutral: "Standard",
+  danger: "Blocked",
+  warning: "Pending",
+  success: "Complete",
+};
+const dialogTitle = (v: string) =>
+  v === "confirmation" ? "Close this preview?" : "About this preview";
+const dialogBody = (v: string) =>
+  v === "confirmation"
+    ? "You can open it again at any time."
+    : "This example uses a native modal dialog.";
+const dialogCTA = (v: string) =>
+  v === "confirmation" ? "Close preview" : "Got it";
+function Sample({
+  spec,
+  v,
+  size,
+  disabled,
+}: {
+  spec: Spec;
+  v: string;
+  size?: "small" | "medium";
+  disabled?: boolean;
+}) {
+  const [value, set] = useState(
+    spec.slug === "segmented-control" ? "List" : v === "filled" ? "Alex" : "",
+  );
+  const [flag, toggle] = useState(v === "on");
+  switch (spec.slug) {
+    case "avatar":
+      return (
+        <Avatar name="Alex Morgan" size={v as "small" | "medium" | "large"} />
+      );
+    case "badge":
+      return <Badge tone={v as Tone}>{statuses[v]}</Badge>;
+    case "button":
+      return (
+        <Button
+          size={size}
+          disabled={disabled}
+          variant={v as "primary" | "ghost" | "secondary"}
+          onClick={() => toggle(true)}
+        >
+          {flag ? "Saved" : "Save changes"}
+        </Button>
+      );
+    case "dialog":
+      return (
+        <>
+          <Button onClick={() => toggle(true)}>Open dialog</Button>
+          <Dialog
+            title={dialogTitle(v)}
+            open={flag}
+            onClose={() => toggle(false)}
+          >
+            <p>{dialogBody(v)}</p>
+            <Button onClick={() => toggle(false)}>{dialogCTA(v)}</Button>
+          </Dialog>
+        </>
+      );
+    case "search-field":
+      return (
+        <SearchField
+          label="Search people"
+          value={value}
+          onChange={set}
+          disabled={v === "disabled"}
+        />
+      );
+    case "segmented-control":
+      return (
+        <SegmentedControl
+          label="View"
+          value={value}
+          onChange={set}
+          options={[
+            { label: "Grid", icon: Grid2X2 },
+            { label: "List", icon: List },
+            { label: "Team", icon: Users },
+          ].slice(0, v === "two options" ? 2 : 3)}
+        />
+      );
+    case "switch":
+      return <Switch label="Compact rows" checked={flag} onChange={toggle} />;
+  }
+}
+function snippet(spec: Spec, v: string, small: boolean, disabled: boolean) {
+  const name = spec.name
+    .split(" ")
+    .map((w) => w[0].toUpperCase() + w.slice(1))
+    .join("");
+  const code = spec
+    .example(v)
+    .replace("SIZE", small ? "small" : "medium")
+    .replace("DISABLED", disabled ? " disabled" : "");
+  const deps = [
+    code.includes("useState") ? 'import { useState } from "react"' : "",
+    spec.slug === "segmented-control"
+      ? "import { Grid2X2, List" +
+        (v === "three options" ? ", Users" : "") +
+        ' } from "lucide-react"'
+      : "",
+    "import { " +
+      (name === "Dialog" ? "Button, " : "") +
+      name +
+      ' } from "@studio/ui"',
+    'import "@studio/ui/styles.css"',
+  ].filter(Boolean);
+  return (
+    deps.join("\n") +
+    "\n\nexport function Example() {\n" +
+    (code.startsWith("<")
+      ? "  return " + code
+      : code
+          .split("\n")
+          .map((l) => "  " + l)
+          .join("\n")) +
+    "\n}"
+  );
+}
+function Code({ children }: { children: string }) {
+  const [status, set] = useState("Copy");
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(children);
+      set("Copied");
+    } catch {
+      set("Select code to copy");
+    }
+    setTimeout(() => set("Copy"), 2200);
+  }
+  return (
+    <div className="code">
+      <div className="between">
+        <span className="inline">
+          <Code2 size={17} />
+          React · TSX
+        </span>
+        <button onClick={copy}>
+          {status === "Copied" ? <Check size={15} /> : <Copy size={15} />}
+          {status}
+        </button>
+      </div>
+      <pre>
+        <code>{children}</code>
+      </pre>
+    </div>
+  );
+}
+function Intro() {
+  return (
+    <>
+      <div className="kicker">
+        <i />
+        @studio/ui
+      </div>
+      <h1>Components</h1>
+      <p className="lead">
+        Seven reusable controls and indicators. Each example runs the same React
+        code as the fulfillment prototype.
+      </p>
+      <div className="gallery">
+        {specs.map((s) => (
+          <a key={s.slug} href={root + s.slug + "/"}>
+            <div className="sample" inert>
+              <Sample spec={s} v={s.defaultValue.toLowerCase()} />
+            </div>
+            <div className="between">
+              {s.name}
+              <ArrowRight size={17} />
+            </div>
+          </a>
+        ))}
+      </div>
+      <section className="foundations">
+        <h2>Foundations</h2>
+        <p>
+          Import the workspace styles once. Light and dark use Radix Colors.
+          Override semantic variables on a wrapper to apply a brand without
+          changing component code.
+        </p>
+        <div className="swatches">
+          {["action", "focus", "ink", "line", "muted", "page", "surface"].map(
+            (token) => (
+              <div key={token}>
+                <i style={{ background: "var(--" + token + ")" }} />
+                --{token}
+              </div>
+            ),
+          )}
+        </div>
+        <Code>
+          {
+            'import { Button } from "@studio/ui"\nimport "@studio/ui/styles.css"\n\nexport function BrandExample() {\n  return (\n    <div className="light" style={{\n      "--action": "#213fa3",\n      "--on-action": "white",\n      "--radius": "6px"\n    } as React.CSSProperties}>\n      <Button type="submit">Save</Button>\n    </div>\n  )\n}'
+          }
+        </Code>
+      </section>
+    </>
+  );
+}
+function Entry({ spec }: { spec: Spec }) {
+  const [value, select] = useState(spec.defaultValue),
+    [small, setSmall] = useState(false),
+    [disabled, disable] = useState(false);
+  const v = value.toLowerCase();
+  return (
+    <>
+      <a href={root} className="kicker">
+        Components <ChevronRight size={14} />
+      </a>
+      <h1>{spec.name}</h1>
+      <p className="lead">{spec.intro}</p>
+      <section className="playground">
+        <div className="sample">
+          <Sample
+            key={v + small + disabled}
+            spec={spec}
+            v={v}
+            size={small ? "small" : "medium"}
+            disabled={disabled}
+          />
+        </div>
+        <div className="variants">
+          <SegmentedControl
+            label="Examples"
+            options={spec.choices.map((label) => ({ label, icon: spec.icon }))}
+            value={value}
+            onChange={select}
+          />
+          {spec.slug === "button" && (
+            <>
+              <Switch label="Disabled" checked={disabled} onChange={disable} />
+              <Switch label="Small" checked={small} onChange={setSmall} />
+            </>
+          )}
+        </div>
+      </section>
+      <h2>Usage</h2>
+      <p>{spec.apply}</p>
+      <Code>{snippet(spec, v, small, disabled)}</Code>
+      <h2>Accessibility</h2>
+      <p>{spec.access}</p>
+      <h2>Props</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Type</th>
+            <th>Default</th>
+          </tr>
+        </thead>
+        <tbody>
+          {spec.props.map((row) => (
+            <tr key={row[0]}>
+              {row.map((val) => (
+                <td key={val}>{val}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <a
+        href={repo + "/blob/main/packages/ui/index.tsx"}
+        className="inline source"
+      >
+        View source on GitHub <ArrowUpRight size={16} />
+      </a>
+    </>
+  );
+}
+export function Library() {
+  const [open, show] = useState(false),
+    [term, search] = useState("");
+  const spec = specs.find((s) => s.slug === page[1]);
+  const results = sort(
+    specs
+      .map((s) => ({ ...s, label: s.name }))
+      .filter((s) => s.label.toLowerCase().includes(term.trim().toLowerCase())),
+  );
+  const menu: ReactNode = (
+    <nav aria-label="Component pages">
+      <a
+        className="inline"
+        href={root}
+        aria-current={!spec ? "page" : undefined}
+      >
+        <Rows3 size={17} />
+        Overview
+      </a>
+      <div className="kicker">Components</div>
+      {results.map((s) => (
+        <a
+          className="inline"
+          key={s.slug}
+          href={root + s.slug + "/"}
+          aria-current={spec?.slug === s.slug ? "page" : undefined}
+        >
+          <s.icon size={17} />
+          {s.name}
+        </a>
+      ))}
+      {!results.length && <p>No matching components.</p>}
+    </nav>
+  );
+  return (
+    <>
+      <Header title="Design system" />
+      <div className="library">
+        <aside>
+          <Button
+            variant="ghost"
+            aria-expanded={open}
+            onClick={() => show(!open)}
+          >
+            <Layers size={17} />
+            Browse components
+            <ChevronRight size={16} />
+          </Button>
+          <div className={open ? "open" : ""}>
+            <SearchField
+              label="Find a component"
+              value={term}
+              onChange={search}
+            />
+            {menu}
+          </div>
+        </aside>
+        <main>{spec ? <Entry spec={spec} /> : <Intro />}</main>
+      </div>
+    </>
+  );
+}

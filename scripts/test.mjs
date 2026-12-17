@@ -1,0 +1,125 @@
+import { chromium } from "playwright-core";
+import assert from "node:assert/strict";
+import { writeFileSync, mkdirSync } from "node:fs";
+const root = process.env.BASE_URL || "http://127.0.0.1:4173/foundey-challenge/";
+const browser = await chromium.launch({ channel: "chrome" });
+const errors = [];
+const samples = new Set();
+try {
+  for (const width of [1440, 390, 320]) {
+    const p = await browser.newPage({
+      viewport: { width, height: 880 },
+      hasTouch: width < 500,
+      reducedMotion: "reduce",
+    });
+    p.setDefaultTimeout(8000);
+    p.on("pageerror", (e) => errors.push(e.message));
+    p.on("response", (r) => {
+      if (r.status() >= 400) errors.push(r.status() + " " + r.url());
+    });
+    const check = async () => {
+      await p.evaluate(() => document.fonts.ready);
+      assert(
+        await p.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        "overflow " + p.url() + " " + width,
+      );
+    };
+    const btn = (name) => p.getByRole("button", { name, exact: true }).first();
+    const link = (name) => p.getByRole("link", { name, exact: true }).first();
+    const click = async (target) =>
+      width < 500 ? target.tap() : target.click();
+    await p.goto(root);
+    await check();
+    assert.equal(await p.locator("nav a").count(), 4);
+    await click(link("Site"));
+    await btn("Review").waitFor();
+    await check();
+    await click(btn("Review"));
+    await btn("Start review").waitFor();
+    await p.keyboard.press("Escape");
+    await p.locator("dialog").waitFor({ state: "hidden" });
+    await click(btn("Review"));
+    await click(btn("Start review"));
+    await click(btn("Team"));
+    assert.match(await p.locator(".person").first().innerText(), /#4821/);
+    await click(btn("Queue"));
+    await click(btn("Continue"));
+    await click(btn("Finish review"));
+    assert.equal(
+      await p.locator(".task").filter({ hasText: "#4821" }).count(),
+      0,
+    );
+    await click(btn("View all 5 items"));
+    assert.equal(await p.locator(".task").count(), 5);
+    await p.getByRole("searchbox").fill("4821");
+    await btn("Details").waitFor();
+    await click(btn("Clear search"));
+    for (const path of [
+      "notifications",
+      "orders",
+      "recent-activity",
+      "reports",
+      "settings",
+      "team-comms",
+    ]) {
+      await p.goto(root + "site/" + path + "/");
+      await p.locator("h1").waitFor();
+      await check();
+      if (path === "recent-activity")
+        assert.match(
+          await p.locator(".record").first().innerText(),
+          /finished reviewing Order #4821/,
+        );
+      if (path === "settings") {
+        await click(btn("Reset sample shift"));
+        await click(p.getByRole("switch"));
+      }
+    }
+    await p.goto(root + "documentation/");
+    await p.locator("main").waitFor();
+    await check();
+    await p.goto(root + "design-system/");
+    await p.locator(".gallery").waitFor();
+    await check();
+    assert.equal(await p.locator(".gallery a").count(), 7);
+    await click(btn("Dark"));
+    assert.equal(await p.locator("html").getAttribute("class"), "dark");
+    const urls = await p
+      .locator(".gallery a")
+      .evaluateAll((els) => els.map((el) => el.href));
+    for (const url of urls) {
+      await p.goto(url);
+      await p.locator(".playground").waitFor();
+      await check();
+      for (const b of await p.locator(".variants .ui-segments button").all()) {
+        await click(b);
+        await check();
+        samples.add(await p.locator("pre").innerText());
+      }
+      if (url.endsWith("/dialog/")) {
+        await click(btn("Open dialog"));
+        await click(btn("Got it"));
+      }
+      if (url.endsWith("/button/")) {
+        await click(btn("Save changes"));
+        await btn("Saved").waitFor();
+        await click(p.getByRole("switch", { name: "Disabled" }));
+        assert(await btn("Save changes").isDisabled());
+      }
+    }
+    console.log(width, "px passed");
+    await p.close();
+  }
+  assert.deepEqual(errors, []);
+  console.log(samples.size, "code variants");
+  if (process.env.SAMPLES) {
+    mkdirSync(process.env.SAMPLES, { recursive: true });
+    [...samples].forEach((v, i) =>
+      writeFileSync(process.env.SAMPLES + "/" + i + ".tsx", v),
+    );
+  }
+} finally {
+  await browser.close();
+}

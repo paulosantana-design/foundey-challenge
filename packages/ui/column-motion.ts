@@ -25,7 +25,7 @@ export function useColumnMotion<T extends string>(
   } | null>(null);
   const getHeaders = () =>
     Array.from(
-      region.current!.querySelectorAll<HTMLTableCellElement>("th[data-col]"),
+      region.current!.querySelectorAll<HTMLTableCellElement>("th[data-col]:not([data-pinned])"),
     );
   function settle(next: T[], col: T) {
     const headers = getHeaders(),
@@ -74,7 +74,7 @@ export function useColumnMotion<T extends string>(
     const delta = Math.max(
       -active.left,
       Math.min(
-        area.scrollWidth - active.width - active.left,
+        s.geometry.at(-1)!.left + s.geometry.at(-1)!.width - active.width - active.left,
         s.x - s.origin + area.scrollLeft - s.scroll,
       ),
     );

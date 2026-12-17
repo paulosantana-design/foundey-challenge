@@ -6,12 +6,12 @@ const columns = ["Item", "Timing", "Owner", "Source", "Action"] as const;
 type Column = (typeof columns)[number];
 const storeKey = "foundey-challenge-columns-v1";
 const titles: Record<string, string> = {
-  "Order #4821 — Payment mismatch blocking fulfillment":
+  "Order #4821 · Payment mismatch blocking fulfillment":
     "#4821 · Payment mismatch",
-  "Compliance alert — Annual report due": "Annual report filing",
+  "Compliance alert · Annual report due": "Annual report filing",
   "Jamie flagged you in “Client escalation”": "Client escalation",
-  "Order #4796 — Rush shipping requested": "#4796 · Rush shipping",
-  "Order #4833 — Check packing slip": "#4833 · Packing slip",
+  "Order #4796 · Rush shipping requested": "#4796 · Rush shipping",
+  "Order #4833 · Check packing slip": "#4833 · Packing slip",
 };
 export function WorkTable({
   items,
@@ -90,6 +90,7 @@ export function WorkTable({
       label="Work items"
       columns={columns}
       storageKey={storeKey}
+      pinnedEnd="Action"
       reorderable
       density={compact ? "compact" : "comfortable"}
       rows={items.map((item) => ({

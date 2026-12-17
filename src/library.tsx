@@ -248,7 +248,7 @@ const specs: Spec[] = [
     icon: Rows3,
     intro: "Align comparable values across rows and columns.",
     apply:
-      "Use stable row identifiers and unique column labels. Enable column movement when readers have different priorities. Provide a storage key to remember their order.",
+      "Use stable row identifiers and unique column labels. Enable column movement when readers have different priorities. Provide a storage key to remember their order. Set pinnedEnd to keep one column at the right edge while scrolling or reordering.",
     access:
       "Focus a header and use the left or right arrow key to move its column. Escape cancels a drag.",
     choices: ["Comfortable", "Compact"],
@@ -257,6 +257,7 @@ const specs: Spec[] = [
       ["columns", "readonly string[]", "Required"],
       ["density", "comfortable | compact", "comfortable"],
       ["label", "string", "Required"],
+      ["pinnedEnd", "string", "Optional"],
       ["reorderable", "boolean", "false"],
       ["rows", "{ id, cells }[]", "Required"],
       ["storageKey", "string", "Optional"],

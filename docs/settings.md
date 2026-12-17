@@ -17,3 +17,9 @@ Paulo found the stacked information harder to scan. He requested one line per it
 Paulo found the initial column movement poor. The old interaction highlighted a destination and jumped on release. Move the full column under the pointer, slide neighboring columns into their new positions and settle from the release position. Check a reversal mid-drag and a drop at either edge. Paulo also requested pill badges specifically for Timing. Differentiate overdue, due today, other timing and completed reviews using the existing status tones.
 
 Table is a shared library component used for fulfillment work and component props. Use full-width separators with padding inside cells. On the dashboard, the four shortcuts precede the queue. The first page demonstrates empty ownership and a single named worker. Sample assignments also appear in Team. Apply pill badges to Timing and bordered buttons to Action. A dropdown controls sorting across the queue and pagination advances four items at a time.
+
+Paulo requested a light gray table header, more space in the pagination range and right-aligned actions. Use the shared soft surface for header cells. Align the Action label and buttons with the right-hand panel inset when Action is last.
+
+Paulo flagged the long dash in the shortcut title as distracting and asked to avoid it across all work. Use a middle dot between an item reference and its subject. Spell out pagination ranges, for example “1 to 4 of 6 items”. Check shortcut titles, review drawers and saved activity after reloading an existing shift.
+
+Paulo requested a fixed Action column. Keep it at the right edge during horizontal scrolling, with a plain header. Pointer and keyboard reordering apply only to the other columns, including when restoring an older layout.

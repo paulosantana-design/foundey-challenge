@@ -19,6 +19,7 @@ export function Table({
   rows,
   label,
   reorderable = false,
+  pinnedEnd,
   storageKey,
   density = "comfortable",
 }: {
@@ -26,15 +27,19 @@ export function Table({
   rows: { id: string; cells: Record<string, ReactNode> }[];
   label: string;
   reorderable?: boolean;
+  pinnedEnd?: string;
   storageKey?: string;
   density?: "comfortable" | "compact";
 }) {
-  const [order, setOrder] = useState<string[]>(() =>
+  const [savedOrder, setOrder] = useState<string[]>(() =>
       initialOrder(columns, storageKey),
     ),
     [notice, say] = useState("");
   const region = useRef<HTMLDivElement>(null);
-  const motion = useColumnMotion(region, order, (next, col) => {
+  const movable = savedOrder.filter((col) => col !== pinnedEnd);
+  const order = pinnedEnd && columns.includes(pinnedEnd) ? [...movable, pinnedEnd] : movable;
+  const motion = useColumnMotion(region, movable, (moved, col) => {
+    const next = [...moved, ...order.slice(movable.length)];
     if (next.every((c, i) => c === order[i])) return;
     setOrder(next);
     if (storageKey) localStorage.setItem(storageKey, JSON.stringify(next));
@@ -54,8 +59,8 @@ export function Table({
         <thead>
           <tr>
             {order.map((col) => (
-              <th key={col} scope="col" data-col={col}>
-                {reorderable ? (
+              <th key={col} scope="col" data-col={col} data-pinned={col === pinnedEnd || undefined}>
+                {reorderable && col !== pinnedEnd ? (
                   <button
                     aria-label={"Move " + col + " column"}
                     title="Drag to reorder, or use the left and right arrow keys"
@@ -93,7 +98,7 @@ export function Table({
           {rows.map((item) => (
             <tr key={item.id}>
               {order.map((col) => (
-                <td key={col} data-col={col}>
+                <td key={col} data-col={col} data-pinned={col === pinnedEnd || undefined}>
                   {item.cells[col]}
                 </td>
               ))}

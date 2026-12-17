@@ -12,14 +12,14 @@ type Review = {
   owner?: string;
 };
 const guidance: Record<string, [string, string[]]> = {
-  "Order #4821 — Payment mismatch blocking fulfillment": [
+  "Order #4821 · Payment mismatch blocking fulfillment": [
     "The payment amount differs from the order total. Fulfillment is on hold until billing reconciles the discrepancy.",
     [
       "Compare the payment record with the order total.",
       "Flag the difference to billing before releasing the order.",
     ],
   ],
-  "Compliance alert — Annual report due": [
+  "Compliance alert · Annual report due": [
     "The annual report is due today. The team needs confirmation that the filing has been submitted.",
     [
       "Check the filing status with the compliance team.",
@@ -33,14 +33,14 @@ const guidance: Record<string, [string, string[]]> = {
       "Reply to Jamie in the escalation thread.",
     ],
   ],
-  "Order #4796 — Rush shipping requested": [
+  "Order #4796 · Rush shipping requested": [
     "The customer requested an earlier dispatch. Availability depends on the carrier cutoff.",
     [
       "Check the cutoff for the next carrier pickup.",
       "Confirm whether dispatch can accommodate the request.",
     ],
   ],
-  "Order #4833 — Check packing slip": [
+  "Order #4833 · Check packing slip": [
     "The carton is awaiting a packing check before sealing.",
     [
       "Compare the packed item count with the packing slip.",
@@ -86,7 +86,7 @@ export function ReviewDrawer({
     action();
   }
   const [context, steps] = guidance[item.label] ?? [item.description, []];
-  const [ref, ...subject] = item.label.split(" — ");
+  const [ref, ...subject] = item.label.split(" · ");
   return (
     <dialog
       ref={dialog}
@@ -115,7 +115,7 @@ export function ReviewDrawer({
               <X size={19} />
             </Button>
           </div>
-          <h2 id="review-title">{subject.join(" — ") || ref}</h2>
+          <h2 id="review-title">{subject.join(" · ") || ref}</h2>
           <Badge
             tone={item.done ? "success" : item.owner ? "neutral" : "warning"}
           >

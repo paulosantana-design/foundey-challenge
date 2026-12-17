@@ -366,6 +366,7 @@ html:has(.ui-dialog[open]) {
   padding-inline-end: var(--table-inset, 16px);
 }
 .ui-table th {
+  background: var(--soft);
   height: 40px;
   color: var(--muted);
   font-size: 12px;
@@ -392,12 +393,25 @@ html:has(.ui-dialog[open]) {
   height: 56px;
   color: var(--ink);
 }
+.ui-table [data-pinned] {
+  position: sticky;
+  inset-inline-end: 0;
+  z-index: 3;
+  width: 1%;
+  text-align: end;
+}
+.ui-table td[data-pinned] {
+  background: var(--surface);
+}
 .compactTable .ui-table td {
   height: 44px;
 }
 .ui-table [data-moving] {
   position: relative;
   background: var(--surface);
+}
+.ui-table th[data-moving="aside"] {
+  background: var(--soft);
 }
 .ui-table [data-moving="aside"] {
   transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);

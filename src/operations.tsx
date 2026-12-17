@@ -53,7 +53,7 @@ export type Item = {
 };
 const initial: Item[] = [
   {
-    label: "Order #4821 — Payment mismatch blocking fulfillment",
+    label: "Order #4821 · Payment mismatch blocking fulfillment",
     source: "Orders",
     time: "2h overdue",
     urgent: true,
@@ -61,7 +61,7 @@ const initial: Item[] = [
       "Fulfillment is on hold. The payment amount differs from the order total. Check the payment record and flag the discrepancy to billing before releasing the order.",
   },
   {
-    label: "Compliance alert — Annual report due",
+    label: "Compliance alert · Annual report due",
     source: "Notifications",
     urgent: true,
     time: "Due today",
@@ -77,7 +77,7 @@ const initial: Item[] = [
       "Jamie Park asked, “Can someone confirm the next dispatch time for the client?” Check with dispatch and follow up in the thread.",
   },
   {
-    label: "Order #4796 — Rush shipping requested",
+    label: "Order #4796 · Rush shipping requested",
     source: "Orders",
     time: "Due tomorrow",
     owner: "Noah Reed",
@@ -85,7 +85,7 @@ const initial: Item[] = [
       "The customer requested rush shipping. Check the carrier cutoff before confirming an earlier dispatch.",
   },
   {
-    label: "Order #4833 — Check packing slip",
+    label: "Order #4833 · Check packing slip",
     source: "Orders",
     time: "Due tomorrow",
     description:
@@ -134,10 +134,15 @@ export function Operations() {
     if (!saved) return demo;
     return {
       ...saved,
-      items: saved.items.map((i) => ({
-        ...i,
-        owner: i.owner ?? initial.find((seed) => seed.label === i.label)?.owner,
-      })),
+      log: saved.log.map((entry) => entry.replaceAll(" \u2014 ", " · ")),
+      items: saved.items.map((item) => {
+        const label = item.label.replaceAll(" \u2014 ", " · ");
+        return {
+          ...item,
+          label,
+          owner: item.owner ?? initial.find((seed) => seed.label === label)?.owner,
+        };
+      }),
     };
   });
   const [compact, toggle] = useState(
@@ -405,7 +410,7 @@ export function Operations() {
                   {queue.length > 0 && (
                     <div className="queuePages">
                       <span>
-                        {(activePage - 1) * 4 + 1}–
+                        {(activePage - 1) * 4 + 1}{" to "}
                         {Math.min(activePage * 4, queue.length)} of{" "}
                         {queue.length} items
                       </span>

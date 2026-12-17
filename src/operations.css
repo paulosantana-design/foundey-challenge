@@ -948,3 +948,6 @@ html:has(.reviewDrawer[open]) {
     padding-block: 16px;
   }
 }
+@media (max-width: 360px) {
+  .summaries { grid-template-columns: 1fr; }
+}

@@ -34,7 +34,8 @@ try {
     await check();
     assert.equal(await p.locator("nav a").count(), 4);
     await click(link("Site"));
-    await btn("Review").waitFor();
+    await btn("My tasks").waitFor();
+    await click(btn("Team tasks"));
     await check();
     await click(btn("Review"));
     await btn("Start review").waitFor();
@@ -42,22 +43,14 @@ try {
     await p.locator("dialog").waitFor({ state: "hidden" });
     await click(btn("Review"));
     await click(btn("Start review"));
-    await click(btn("Team"));
-    assert.match(await p.locator(".person").first().innerText(), /#4821/);
-    await click(btn("Queue"));
-    await click(btn("Continue"));
+    await click(btn("My tasks"));
+    const claimed = p.locator(".ui-table tbody tr").filter({ hasText: "#4821" });
+    await click(claimed.getByRole("button", { name: "Open", exact: true }));
     await click(btn("Finish review"));
-    assert.equal(
-      await p
-        .locator(".ui-table tbody tr")
-        .filter({ hasText: "#4821" })
-        .count(),
-      0,
-    );
     await click(btn("Next page"));
-    assert.equal(await p.locator(".ui-table tbody tr").count(), 1);
+    assert.equal(await p.locator(".ui-table tbody tr").count(), 3);
     await p.getByRole("searchbox").fill("4821");
-    await btn("Details").waitFor();
+    await btn("View details").waitFor();
     await click(btn("Clear search"));
     for (const path of [
       "notifications",

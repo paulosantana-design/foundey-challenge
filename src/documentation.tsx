@@ -17,16 +17,16 @@ export function Documentation() {
           <h1>Who’s handling order #4821?</h1>
           <p>
             A payment mismatch has held up the order for two hours. It’s already
-            first in the queue. A worker still needs to know whether to pick it
+            first in Team tasks. A worker still needs to know whether to pick it
             up, and a manager needs to know if anyone has.
           </p>
         </div>
         <section>
           <h2>Where the handoff breaks</h2>
           <p>
-            The dashboard ranks work from four sources, but a “Review” button
-            looks the same whether someone has started or nobody has seen the
-            issue. Workers report missing important items. Managers say they
+            The original dashboard spreads orders, alerts and team messages
+            across separate sections. Workers must piece together what is due
+            and who has taken responsibility. Workers report missing important items. Managers say they
             can’t see what each person is working on.
           </p>
         </section>
@@ -41,23 +41,21 @@ export function Documentation() {
         <section>
           <h2>What to try first</h2>
           <p>
-            Keep the ranked queue and make one handoff visible. Starting a
-            review puts a name on the item and updates the team view. Opening
-            the details alone leaves it unclaimed. This lets a worker check
+            Open on My tasks, with urgent work first. Team tasks includes
+            unassigned work. Starting a review records its owner and status. This lets a worker check
             context before taking responsibility.
           </p>
           <ol>
             <li>
-              <strong>Worker</strong> · Open #4821, check what’s blocked and
+              <strong>Worker</strong> · In Team tasks, review #4821 and
               start the review.
             </li>
             <li>
-              <strong>Manager</strong> · Switch to Team and find the person
+              <strong>Manager</strong> · Check the Owner column in Team tasks to find the person
               handling #4821.
             </li>
             <li>
-              <strong>Worker</strong> · Finish the review. The item leaves the
-              queue and appears in Recent activity.
+              <strong>Worker</strong> · In My tasks, open the order and finish the review. Its status changes to Resolved and Recent activity records completion.
             </li>
           </ol>
         </section>

@@ -88,7 +88,7 @@ const specs: Spec[] = [
     icon: MousePointer2,
     intro: "Trigger an action in the current view.",
     apply:
-      "Use one primary action per decision. Use secondary for alternatives and ghost for low-emphasis actions. Use a link to change pages.",
+      "Use one primary action per decision. Use secondary for alternatives and ghost for low-emphasis actions. In a table, use consistent action labels by state and center them within equal-width buttons. Use a link to change pages.",
     access:
       "Name the action with a verb. Give icon-only buttons an aria-label. Enter and Space activate the button.",
     choices: ["Ghost", "Primary", "Secondary"],
@@ -249,9 +249,9 @@ const specs: Spec[] = [
     icon: Rows3,
     intro: "Align comparable values across rows and columns.",
     apply:
-      "Use stable row identifiers and unique column labels. Enable column movement when readers have different priorities. Provide a storage key to remember their order. Set pinnedStart or pinnedEnd to keep a column at its respective edge while scrolling or reordering.",
+      "Use stable row identifiers and unique column labels. Enable column movement when readers have different priorities. Provide a storage key to remember their order. Place sorting and scope controls in the table header and paginate the filtered rows. Set pinnedStart or pinnedEnd to keep a column at its respective edge while scrolling or reordering.",
     access:
-      "Focus a header and use the left or right arrow key to move its column. Escape cancels a drag.",
+      "Focus a movable header and use the left or right arrow key to move its column. Escape cancels a drag.",
     choices: ["Comfortable", "Compact"],
     defaultValue: "Comfortable",
     props: [

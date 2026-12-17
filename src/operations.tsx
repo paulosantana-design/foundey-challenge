@@ -1,5 +1,5 @@
 import { Account, ProfileAvatar, profileKey, loadProfile } from "./account";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useLayoutEffect } from "react";
 import {
   Avatar,
   Badge,
@@ -272,6 +272,20 @@ export function Operations() {
   );
   const pageCount = Math.max(1, Math.ceil(scoped.length / pageSize)),
     activePage = Math.min(queuePage, pageCount);
+  const taskPanel = useRef<HTMLElement>(null);
+  const lastTableView = useRef({role, ordering, activePage});
+  useLayoutEffect(() => {
+    const previous = lastTableView.current;
+    lastTableView.current = {role, ordering, activePage};
+    if (previous.role === role && previous.ordering === ordering && previous.activePage === activePage) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const body = taskPanel.current?.querySelector("tbody");
+    const animation = body?.animate(
+      [{opacity: 0.74, transform: "translateY(2px)"}, {opacity: 1, transform: "none"}],
+      {duration: 150, easing: "cubic-bezier(.2,.75,.25,1)"}
+    );
+    return () => animation?.cancel();
+  }, [role, ordering, activePage]);
   const start = (activePage - 1) * pageSize;
   const end = Math.min(start + pageSize, scoped.length);
   const ordered =
@@ -481,7 +495,7 @@ export function Operations() {
                   );
                 })}
               </div>
-              <section className="panel">
+              <section ref={taskPanel} className="panel">
                 <div className="between panelTitle">
                   <h2>Tasks</h2>
                   <div className="taskControls">

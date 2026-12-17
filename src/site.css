@@ -440,3 +440,22 @@ p {
     display: none;
   }
 }
+
+@view-transition {
+  navigation: auto;
+}
+@keyframes page-content-arrives {
+  from { opacity: .72; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.page-transition) main { animation: page-content-arrives 180ms cubic-bezier(.2,.75,.25,1); }
+  main { view-transition-name: page-content; }
+  ::view-transition { pointer-events: none; }
+  ::view-transition-group(*) { animation-duration: 160ms; }
+  ::view-transition-old(page-content) { animation-duration: 100ms; }
+  ::view-transition-new(page-content) { animation: page-content-arrives 180ms cubic-bezier(.2,.75,.25,1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
+}

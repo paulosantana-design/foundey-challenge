@@ -53,3 +53,5 @@ The search and profile header uses its vertical inset on all four sides: 17px on
 Paulo flagged clipped corners, a doubled top rule and inconsistent panel widths on the supporting pages. Match the Settings sheet to the page grid; clip standalone tables to the panel corners and separate only adjacent rows. Appearance previews identify selection with an inset border. Account, photo, theme and density are drafts until Save changes in the page header is activated. Reset sample shift is a separate immediate command.
 
 Paulo found the 12px action corners excessive beside the search field. This supersedes the 24/12/8 radius treatment. Use the shared 8px radius for search, sorting and the scope track, 6px for small buttons, 4px for inset selections and 16px for panels. Keep the measured 12px toolbar inset.
+
+Paulo requested subtle motion for everyday work. Page content enters over 180ms with a 3px offset. The dropdown opens in 160ms, becomes inactive immediately on dismissal and fades out in 100ms. Scope selection settles in 190ms; changed rows receive a 150ms transition. Reduced motion removes these effects.

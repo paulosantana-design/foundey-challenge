@@ -80,8 +80,7 @@ export function Dropdown({
         {value}
         <ChevronDown size={14} aria-hidden="true" />
       </button>
-      {open && (
-        <div id={id} role="menu" aria-label={label}>
+      <div id={id} role="menu" aria-label={label} inert={!open} aria-hidden={!open} data-open={open}>
           {options.map((o) => (
             <button
               key={o.label}
@@ -100,7 +99,6 @@ export function Dropdown({
             </button>
           ))}
         </div>
-      )}
     </div>
   );
 }

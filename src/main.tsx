@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/inter/index.css";
 import "@fontsource-variable/dm-sans/index.css";
@@ -16,4 +17,5 @@ const [title, Page] = sections[page[0]] ?? ["Challenge", Cover];
 document.title = [page[1]?.replaceAll("-", " "), title, "Foundey"]
   .filter(Boolean)
   .join(" · ");
-createRoot(document.getElementById("root")!).render(<Page />);
+const root = createRoot(document.getElementById("root")!);
+flushSync(() => root.render(<Page />));

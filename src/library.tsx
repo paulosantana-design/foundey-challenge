@@ -140,7 +140,7 @@ const specs: Spec[] = [
     apply:
       "Use for mutually exclusive choices when space is limited. Supply an icon and label for each option.",
     access:
-      "Arrow keys move focus. Enter selects and Escape returns focus to the trigger.",
+      "Arrow keys move focus. Enter selects and Escape returns focus to the trigger. Dismissal immediately removes the menu from keyboard navigation while it fades out. Reduced motion skips the transition.",
     choices: ["Disabled", "Enabled"],
     defaultValue: "Enabled",
     props: [

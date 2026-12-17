@@ -339,6 +339,22 @@ html:has(.ui-dialog[open]) {
   box-shadow: 0 6px 18px #0002;
   z-index: 5;
 }
+.ui-dropdown > button > svg:last-child {
+  transition: transform 150ms cubic-bezier(.2,.75,.25,1);
+}
+.ui-dropdown [role="menu"][data-open="false"] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-3px);
+  pointer-events: none;
+  transition: opacity 100ms ease-in, transform 100ms ease-in, visibility 0s linear 100ms;
+}
+.ui-dropdown [role="menu"][data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 140ms ease-out, transform 160ms cubic-bezier(.2,.75,.25,1);
+}
 .ui-dropdown [role="menu"] button {
   border-radius: max(0px, calc(var(--radius) - 4px));
   width: 100%;

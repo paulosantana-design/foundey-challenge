@@ -933,11 +933,8 @@ html:has(.reviewDrawer[open]) {
 }
 
 .ops .panel:has(.taskControls) {
-  --panel-corner: 24px;
   --control-inset: 12px;
-  --control-corner: calc(var(--panel-corner) - var(--control-inset));
   --edge-padding: calc(var(--control-inset) - 1px);
-  border-radius: var(--panel-corner);
 }
 .ops .panel:has(.taskControls) > .panelTitle {
   min-height: 0;
@@ -952,17 +949,12 @@ html:has(.reviewDrawer[open]) {
   margin-inline-start: auto;
   justify-content: flex-end;
 }
-.taskControls .ui-segments,
-.taskControls .ui-dropdown > button,
-.panel:has(.taskControls) td[data-col="Actions"] button {
-  border-radius: var(--control-corner);
-}
 .taskControls .ui-segments button {
   min-height: 34px;
 }
 .taskControls .ui-segments button,
 .taskControls .ui-segments::before {
-  border-radius: calc(var(--control-corner) - 4px);
+  border-radius: max(0px, calc(var(--radius) - 4px));
 }
 @media (max-width: 500px) {
   .taskControls { width: 100%; }

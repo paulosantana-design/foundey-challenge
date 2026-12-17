@@ -51,3 +51,5 @@ Paulo clarified that the alignment reference is the Tasks panel. Measure 12px fr
 The search and profile header uses its vertical inset on all four sides: 17px on desktop and 16px on smaller screens.
 
 Paulo flagged clipped corners, a doubled top rule and inconsistent panel widths on the supporting pages. Match the Settings sheet to the page grid; clip standalone tables to the panel corners and separate only adjacent rows. Appearance previews identify selection with an inset border. Account, photo, theme and density are drafts until Save changes in the page header is activated. Reset sample shift is a separate immediate command.
+
+Paulo found the 12px action corners excessive beside the search field. This supersedes the 24/12/8 radius treatment. Use the shared 8px radius for search, sorting and the scope track, 6px for small buttons, 4px for inset selections and 16px for panels. Keep the measured 12px toolbar inset.

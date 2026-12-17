@@ -29,13 +29,14 @@ export function Documentation() {
       <Header title="Documentation" />
       <main className="submission">
         <article className="casePage caseCover">
+          <img className="wordmark caseWordmark" src={base + "foundey.png"} alt="Foundey" />
           <h1 className="caseCoverTitle">
             <span>Senior Product Designer</span> Challenge
           </h1>
-          <div className="caseCoverCredit">
-            <h2>Amazon Fulfillment</h2>
+          <footer className="caseCoverCredit">
+            <strong>Amazon Fulfillment</strong>
             <span>Paulo Santana</span>
-          </div>
+          </footer>
         </article>
 
         <article className="casePage">

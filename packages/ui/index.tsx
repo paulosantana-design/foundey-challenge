@@ -1,6 +1,7 @@
 import {
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   type ReactNode,
   type ButtonHTMLAttributes,
@@ -110,8 +111,22 @@ export function SegmentedControl({
   value: string;
   onChange: (value: string) => void;
 }) {
+  const group = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = group.current;
+    const selected = el?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]');
+    if (!el || !selected) return;
+    const measure = () => {
+      el.style.setProperty("--selected-left", selected.offsetLeft + "px");
+      el.style.setProperty("--selected-width", selected.offsetWidth + "px");
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    for (const button of el.children) observer.observe(button);
+    return () => observer.disconnect();
+  }, [value, options]);
   return (
-    <div className="ui-segments" role="group" aria-label={label}>
+    <div ref={group} className="ui-segments" role="group" aria-label={label}>
       {options.map(({ label, icon: Icon }) => (
         <button
           key={label}

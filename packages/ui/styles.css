@@ -173,8 +173,7 @@
   padding: 0 6px 0 12px;
 }
 .ui-search:focus-within {
-  outline: 2px solid var(--focus);
-  outline-offset: 1px;
+  border-color: var(--muted);
 }
 .ui-search input {
   margin: 0;

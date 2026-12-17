@@ -33,6 +33,6 @@ writeFileSync(
   home,
   readFileSync(home, "utf8").replace(
     "</head>",
-    '<link rel="preload" as="image" href="./4821.png" fetchpriority="high"></head>',
+    '<link rel="preload" as="image" href="./prime-4821.webp" fetchpriority="high"></head>',
   ),
 );

@@ -76,17 +76,12 @@ export function Cover() {
         >
           <span className="parcelSurface">
             <img
-              src={base + "4821.png"}
+              src={base + "prime-4821.webp"}
               width="1448"
               height="1086"
               alt="Amazon shipping parcel for order #4821"
               fetchPriority="high"
               onLoad={() => setReady(true)}
-            />
-            <span
-              className="parcelPrint"
-              aria-hidden="true"
-              style={{ maskImage: "url(" + base + "amazon.png)" }}
             />
           </span>
         </a>

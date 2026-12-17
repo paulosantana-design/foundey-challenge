@@ -176,25 +176,53 @@ p {
   display: block;
   width: 100%;
   height: auto;
-  transform: rotate(-7deg);
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+  transform: rotate(-6deg);
 }
 .parcel:after {
   content: "";
   position: absolute;
-  bottom: -7%;
+  bottom: -4%;
   left: 13%;
   width: 75%;
   height: 9%;
-  background: #39260e2e;
-  filter: blur(21px);
+  background: #39260e;
+  opacity: .2;
+  --penumbra: clamp(10px, 1.5vw, 21px);
+  filter: blur(var(--penumbra));
   border-radius: 100%;
   transform: rotate(-5deg);
   z-index: -1;
 }
-.parcel:hover .parcelSurface,
-.parcel:focus-visible .parcelSurface {
-  transform: translateY(-2%) rotate(-4deg);
+
+.dark .parcel:after {
+  background: #000;
+  --shadow-strength: .65;
+  opacity: var(--shadow-strength);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .parcel.ready .parcelSurface, .parcel.ready:after {
+    animation-duration: 7.8s;
+    animation-timing-function: cubic-bezier(.445, .05, .55, .95);
+    animation-iteration-count: infinite;
+  }
+  .parcel.ready .parcelSurface { animation-name: parcel-hover; }
+  .parcel.ready:after { animation-name: parcel-ground-shadow; }
+}
+@keyframes parcel-hover {
+  0%, 100% { transform: translateY(.8%) rotate(-6deg); }
+  50% { transform: translateY(-2.2%) rotate(-6.35deg); }
+}
+@keyframes parcel-ground-shadow {
+  0%, 100% {
+    transform: rotate(-5deg) scale(.98);
+    opacity: var(--shadow-strength, .2);
+    filter: blur(var(--penumbra));
+  }
+  50% {
+    transform: rotate(-5deg) scale(1.06, 1.12);
+    opacity: calc(var(--shadow-strength, .2) * .64);
+    filter: blur(calc(var(--penumbra) * 1.24));
+  }
 }
 .top {
   height: 72px;
@@ -246,9 +274,7 @@ p {
     margin: 4vh 0;
     transform: none;
   }
-  .parcel:after {
-    filter: blur(13px);
-  }
+
   .cover nav {
     width: 100%;
     margin: 10px auto 0;
@@ -369,20 +395,6 @@ p {
   display: block;
   width: 100%;
   height: auto;
-}
-.parcelPrint {
-  position: absolute;
-  left: 33%;
-  top: 68%;
-  width: 23%;
-  aspect-ratio: 6110 / 2047;
-  mask-size: 100% 100%;
-  mask-repeat: no-repeat;
-  background: #302218;
-  opacity: 0.88;
-  mix-blend-mode: multiply;
-  transform-origin: 0 0;
-  transform: skewY(-18deg);
 }
 .fulfillmentBrand {
   display: inline-flex;

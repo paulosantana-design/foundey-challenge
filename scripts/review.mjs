@@ -22,17 +22,7 @@ if (!live && (process.argv.length === 2 || process.argv.includes("doc"))) {
     .filter({
       has: detail.getByRole("heading", { name: "Tasks", exact: true }),
     });
-  const box = await panel.boundingBox();
-  const row = await panel.locator("tbody tr").nth(2).boundingBox();
-  await detail.screenshot({
-    path: "public/task-handoff.png",
-    clip: {
-      x: box.x,
-      y: box.y,
-      width: box.width,
-      height: row.y + row.height - box.y,
-    },
-  });
+  await panel.screenshot({ path: "public/task-handoff.png", animations: "disabled" });
   await detail.close();
 }
 const page = await browser.newPage({ reducedMotion: "reduce" });

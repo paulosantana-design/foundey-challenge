@@ -66,10 +66,3 @@
 .foundationCode code {
   color: #f1f0ef;
 }
-
-.library aside nav .foundationAnchor {
-  display: block;
-  padding: 5px 12px 5px 41px;
-  font-size: 13px;
-  line-height: 1.4;
-}

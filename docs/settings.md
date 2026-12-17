@@ -55,3 +55,7 @@ Paulo flagged clipped corners, a doubled top rule and inconsistent panel widths 
 Paulo found the 12px action corners excessive beside the search field. This supersedes the 24/12/8 radius treatment. Use the shared 8px radius for search, sorting and the scope track, 6px for small buttons, 4px for inset selections and 16px for panels. Keep the measured 12px toolbar inset.
 
 Paulo requested subtle motion for everyday work. Page content enters over 180ms with a 3px offset. The dropdown opens in 160ms, becomes inactive immediately on dismissal and fades out in 100ms. Scope selection settles in 190ms; changed rows receive a 150ms transition. Reduced motion removes these effects.
+
+## Page navigation
+
+In the 17 December review, Paulo preferred direct navigation with a small settling motion as content loads. This supersedes the cross-document transition. At normal motion settings, content moves 2px over 140ms on arrival. Reduced motion displays the destination immediately. GitHub links in the cover, case study and component reference open a separate tab so the reader keeps their place.

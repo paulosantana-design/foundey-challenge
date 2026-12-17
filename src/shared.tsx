@@ -97,7 +97,7 @@ export function Cover() {
         </a>
         <nav aria-label="Challenge">
           {links.map(({ label, url, icon: Icon }) => (
-            <a key={label} href={url}>
+            <a key={label} href={url} target={url === repo ? "_blank" : undefined} rel={url === repo ? "noopener noreferrer" : undefined}>
               <Icon size={22} />
               {label}
               <ArrowUpRight size={20} />

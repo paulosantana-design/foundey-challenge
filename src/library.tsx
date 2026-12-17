@@ -1,4 +1,4 @@
-import { Foundations } from "./foundations";
+import { Foundations, foundationTopics } from "./foundations";
 import { useState, type ReactNode } from "react";
 import {
   ArrowUpRight,
@@ -9,6 +9,7 @@ import {
   CircleUser,
   Copy,
   Layers,
+  BookOpen,
   List,
   MousePointer2,
   PanelTop,
@@ -337,7 +338,11 @@ function Sample({
         <Avatar name="Alex Morgan" size={v as "small" | "medium" | "large"} />
       );
     case "badge":
-      return <Badge dot tone={v as Tone}>{statuses[v]}</Badge>;
+      return (
+        <Badge dot tone={v as Tone}>
+          {statuses[v]}
+        </Badge>
+      );
     case "button":
       return (
         <Button
@@ -454,13 +459,9 @@ function Code({ children }: { children: string }) {
     </div>
   );
 }
-function Intro() {
+function Catalog() {
   return (
     <>
-      <div className="kicker">
-        <i />
-        @studio/ui
-      </div>
       <h1>Components</h1>
       <p className="lead">
         Ten reusable controls and indicators. Each example runs the same React
@@ -479,8 +480,56 @@ function Intro() {
           </a>
         ))}
       </div>
-
     </>
+  );
+}
+function GettingStarted() {
+  return (
+    <article className="startGuide">
+      <h1>Getting started</h1>
+      <p className="lead">
+        Use the same components and tokens that power the fulfillment dashboard.
+        Paulo Santana designed this system for the Foundey challenge.
+      </p>
+      <section>
+        <h2>Use a component</h2>
+        <p>
+          Choose a control from the{" "}
+          <a href={root + "components/"}>component catalog</a>, try its variants
+          and copy the example. Each page lists the props, when to use the
+          control and how it works with a keyboard.
+        </p>
+      </section>
+      <section>
+        <h2>Connect the library</h2>
+        <p>
+          From the repository root, run <code>npm ci</code> to link the local
+          workspace package. Load its stylesheet once at the app entry point and
+          import the controls you need.
+        </p>
+        <Code>
+          {
+            'import { Button } from "@studio/ui"\nimport "@studio/ui/styles.css"\n\nexport function ReviewAction({ onReview }: { onReview: () => void }) {\n  return <Button variant="secondary" onClick={onReview}>Review</Button>\n}'
+          }
+        </Code>
+      </section>
+      <section>
+        <h2>Apply the foundations</h2>
+        <p>
+          Choose a <a href={root + "foundations/color/"}>color token</a> by its
+          role. Pair <code>--info-fill</code> with <code>--info-text</code> for
+          active work so the pair adapts to the theme. Use the{" "}
+          <a href={root + "foundations/typography/"}>type scale</a> for labels,
+          headings and counts.
+        </p>
+        <p>
+          Use <a href={root + "foundations/iconography/"}>Lucide icons</a> at
+          the documented sizes. Follow the{" "}
+          <a href={root + "foundations/geometry/"}>shape and motion rules</a>{" "}
+          when nesting controls or moving between views.
+        </p>
+      </section>
+    </article>
   );
 }
 function Entry({ spec }: { spec: Spec }) {
@@ -490,7 +539,7 @@ function Entry({ spec }: { spec: Spec }) {
   const v = value.toLowerCase();
   return (
     <>
-      <a href={root} className="kicker">
+      <a href={root + "components/"} className="kicker">
         Components <ChevronRight size={14} />
       </a>
       <h1>{spec.name}</h1>
@@ -537,6 +586,8 @@ function Entry({ spec }: { spec: Spec }) {
       />
       <a
         href={repo + "/blob/main/packages/ui/index.tsx"}
+        target="_blank"
+        rel="noopener noreferrer"
         className="inline source"
       >
         View source on GitHub <ArrowUpRight size={16} />
@@ -554,19 +605,31 @@ export function Library() {
       .map((s) => ({ ...s, label: s.name }))
       .filter((s) => s.label.toLowerCase().includes(term.trim().toLowerCase())),
   );
+  const topics = foundationTopics.filter((topic) =>
+    topic.name.toLowerCase().includes(term.trim().toLowerCase()),
+  );
   const menu: ReactNode = (
     <nav aria-label="Design system pages">
       <a
         className="inline"
         href={root}
-        aria-current={!spec && !foundations ? "page" : undefined}
+        aria-current={!page[1] ? "page" : undefined}
       >
-        <Rows3 size={17} />
-        Components
+        <BookOpen size={17} /> Getting started
       </a>
-      <a className="inline" href={root+"foundations/"} aria-current={foundations ? "page" : undefined}><Layers size={17}/>Foundations</a>
-      {foundations && ["Color","Iconography","Shape and motion","Typography"].map((name)=><a className="foundationAnchor" key={name} href={"#"+(name==="Shape and motion"?"geometry":name.toLowerCase())}>{name}</a>)}
-      <div className="kicker">Components</div>
+      {topics.length > 0 && <div className="kicker">Foundations</div>}
+      {topics.map(({ slug, name, icon: Icon }) => (
+        <a
+          className="inline"
+          key={slug}
+          href={root + "foundations/" + slug + "/"}
+          aria-current={foundations && page[2] === slug ? "page" : undefined}
+        >
+          <Icon size={17} />
+          {name}
+        </a>
+      ))}
+      {results.length > 0 && <div className="kicker">Components</div>}
       {results.map((s) => (
         <a
           className="inline"
@@ -578,7 +641,7 @@ export function Library() {
           {s.name}
         </a>
       ))}
-      {!results.length && <p>No matching components.</p>}
+      {!results.length && !topics.length && <p>No matching pages.</p>}
     </nav>
   );
   return (
@@ -597,14 +660,24 @@ export function Library() {
           </Button>
           <div className={open ? "open" : ""}>
             <SearchField
-              label="Find a component"
+              label="Find a library page"
               value={term}
               onChange={search}
             />
             {menu}
           </div>
         </aside>
-        <main>{foundations ? <Foundations/> : spec ? <Entry spec={spec} /> : <Intro />}</main>
+        <main>
+          {foundations ? (
+            <Foundations slug={page[2]} />
+          ) : spec ? (
+            <Entry spec={spec} />
+          ) : page[1] === "components" ? (
+            <Catalog />
+          ) : (
+            <GettingStarted />
+          )}
+        </main>
       </div>
     </>
   );

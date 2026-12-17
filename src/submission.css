@@ -1,221 +1,280 @@
 .submission {
-  max-width: 850px;
-  margin: 32px auto 64px;
-  padding: 0 16px;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 48px);
 }
-.briefPage {
-  background: var(--surface);
-  margin-bottom: 24px;
-  padding: clamp(24px, 5vw, 54px);
-  border: 1px solid var(--line);
-  border-radius: 16px;
+.casePage {
+  padding: 46px 0 42px;
 }
-.briefHead,
-.briefFoot {
+.casePage + .casePage {
+  border-top: 1px solid var(--line);
+}
+.caseFolio,
+.caseCoverCredit {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
+}
+.caseFolio {
+  font-size: 13px;
+  font-weight: 550;
   color: var(--muted);
-  font-size: 12px;
 }
-.briefHead {
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
+.caseFolio img {
+  width: 90px;
 }
-.briefHead img {
-  width: 80px;
-  height: auto;
-}
-.dark .briefHead img {
+.dark .caseFolio img {
   filter: invert(1);
 }
-.briefIntro {
-  margin: 28px 0 22px;
+.caseFolio b {
+  font-weight: 500;
+  margin-left: 12px;
+  font-variant-numeric: tabular-nums;
 }
-.briefTag {
+.caseCoverTitle {
+  margin: 48px 0 0;
+}
+.caseCoverTitle p {
+  color: var(--ink);
+  font-weight: 550;
+  font-size: 20px;
+}
+.caseCoverTitle h1 {
+  font: 570 clamp(50px, 11vw, 96px)/0.98 var(--display-font);
+  letter-spacing: -0.073em;
+  margin: 6px 0 0;
+}
+.caseParcel {
+  display: block;
+  width: 74%;
+  margin: 18px auto 28px;
+  height: auto;
+}
+.caseCoverCredit {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.caseCoverCredit h2,
+.caseSub {
+  font: 600 21px/1.25 var(--ui-font);
+  letter-spacing: -0.035em;
+  margin: 0 0 6px;
+}
+.caseCoverCredit span {
+  text-align: right;
+  color: var(--muted);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.caseCoverCredit p,
+.casePage figcaption,
+.casePage cite {
+  color: var(--muted);
+}
+.caseTitle {
+  font: 550 clamp(39px, 6vw, 62px)/1 var(--display-font);
+  letter-spacing: -0.057em;
+  margin: 46px 0 20px;
+}
+.caseLead {
+  font-size: 19px;
+  line-height: 1.48;
+  max-width: 57ch;
+}
+.casePage blockquote {
+  margin: 36px 0;
+  padding: 0 0 0 18px;
+  border-left: 3px solid #e79838;
+}
+.casePage blockquote p {
+  font: 500 clamp(22px, 4vw, 31px)/1.16 var(--display-font);
+  color: var(--ink);
+  letter-spacing: -0.035em;
+}
+.casePage cite {
+  display: block;
+  font-size: 12px;
+  font-style: normal;
+  margin-top: 9px;
+}
+.caseRows {
+  margin: 28px 0;
+}
+.caseRows section {
+  display: grid;
+  grid-template-columns: minmax(134px, 0.9fr) 2.5fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.caseRows h3 {
+  font-size: 15px;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.caseRows p,
+.caseFlow li,
+.caseTools p {
+  font-size: 15px;
+  line-height: 1.55;
+}
+.caseFigure {
+  margin: 24px 0;
+}
+.caseFigure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.caseFigure figcaption {
+  margin-top: 9px;
+  font-size: 12px;
+}
+.caseFlow {
+  padding-inline-start: 21px;
+  margin: 12px 0 18px;
+}
+.caseFlow li {
+  padding-left: 4px;
+  margin-bottom: 8px;
+}
+.caseFlow strong,
+.caseTools strong {
+  color: var(--ink);
+}
+.caseLink,
+.downloadBrief {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  color: var(--muted);
-  font-weight: 550;
-  font-size: 13px;
-}
-.briefTag::before {
-  content: "";
-  width: 18px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--orange-9);
-}
-.briefIntro h1,
-.briefTitle {
-  font: 550 clamp(36px, 5vw, 56px)/0.99 var(--display-font);
-  letter-spacing: -0.06em;
-  margin: 12px 0 16px;
-}
-.briefIntro p {
-  font-size: 18px;
-  line-height: 1.45;
-  max-width: 60ch;
-}
-.briefFigure {
-  margin: 0 0 22px;
-}
-.briefFigure img {
-  width: 100%;
-  display: block;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-.briefFigure figcaption {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 6px;
-}
-.briefColumns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
-.briefPage section h2,
-.briefPage section h3 {
-  font-size: 18px;
-  line-height: 1.22;
-  margin: 0 0 8px;
-}
-.briefPage section p,
-.briefFlow li {
-  line-height: 1.5;
+  gap: 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   font-size: 14px;
 }
-.briefFlow,
+.downloadBrief {
+  margin-top: 20px;
+}
+.caseTools,
+.briefLinks > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 22px;
+}
+.caseTools {
+  margin: 14px 0 25px;
+}
+.caseTools > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.caseTools strong {
+  display: block;
+}
+.caseTools img {
+  width: 32px;
+  height: 32px;
+}
 .briefLinks {
-  margin-top: 22px;
   border-top: 1px solid var(--line);
   padding-top: 16px;
 }
-.briefFlow ol {
-  margin: 0;
-  padding-left: 20px;
-}
-.briefFlow li {
-  padding-left: 4px;
-  margin: 5px 0;
-  color: var(--muted);
-}
-.briefFlow strong {
-  color: var(--ink);
-}
-.decisionRows section {
-  display: grid;
-  grid-template-columns: 150px 1fr;
-  gap: 18px;
-  padding: 14px 0;
-  border-top: 1px solid var(--line);
-}
 .briefLinks > div {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px 16px;
+  margin-top: 12px;
 }
-.briefLinks a,
-.briefFoot a {
-  color: var(--ink);
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.briefFoot {
-  margin-top: 24px;
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
-}
-@media (max-width: 620px) {
-  .briefColumns,
-  .decisionRows section {
+@media (max-width: 540px) {
+  .caseRows section,
+  .caseTools {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: 6px;
   }
-  .briefColumns {
-    gap: 16px;
+  .caseTools {
+    gap: 12px;
   }
-  .briefHead span {
-    text-align: right;
+  .caseCoverCredit {
+    align-items: flex-start;
+    flex-direction: column;
   }
-  .briefPage {
-    padding: 20px;
+  .caseCoverCredit span {
+    text-align: left;
   }
 }
 @media print {
   @page {
     size: A4;
-    margin: 14mm 16mm;
+    margin: 16mm;
   }
   html,
-  body {
-    background: #fff !important;
+  body,
+  .submission,
+  .casePage {
+    background: white !important;
+    color: #20201e;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
   .submission {
-    padding: 0;
-    margin: 0;
     max-width: none;
-  }
-  .briefPage {
-    border: 0;
-    border-radius: 0;
     margin: 0;
+    padding: 0;
+  }
+  .casePage {
     padding: 0;
     break-after: page;
   }
-  .briefPage:last-child {
+  .casePage:last-child {
     break-after: auto;
   }
-  .briefHead img {
-    width: 75px;
+  .casePage + .casePage {
+    border: 0;
   }
-  .briefHead,
-  .briefFoot {
-    font-size: 9pt;
+  .caseCover {
+    min-height: 255mm;
+    display: flex;
+    flex-direction: column;
   }
-  .briefHead {
-    padding-bottom: 12px;
+  .caseCoverTitle {
+    margin-top: 27mm;
   }
-  .briefIntro {
-    margin: 26px 0 20px;
+  .caseCoverTitle h1 {
+    font-size: 76pt;
   }
-  .briefIntro h1,
-  .briefTitle {
-    font-size: 36pt;
+  .caseParcel {
+    width: 90%;
+    margin: auto;
   }
-  .briefIntro p {
-    font-size: 12.5pt;
+  .caseCoverCredit {
+    margin-top: auto;
   }
-  .briefColumns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
+  .caseTitle {
+    font-size: 40pt;
+    margin: 14mm 0 5mm;
   }
-  .decisionRows section {
-    display: grid;
-    grid-template-columns: 137px 1fr;
-    gap: 14px;
-    padding: 13px 0;
-  }
-  .briefPage section h2,
-  .briefPage section h3 {
+  .caseLead {
     font-size: 13pt;
   }
-  .briefPage section p,
-  .briefFlow li {
-    font-size: 10.2pt;
-    line-height: 1.48;
+  .casePage blockquote {
+    margin-block: 10mm;
   }
-  .briefPage .downloadBrief {
+  .casePage blockquote p {
+    font-size: 21pt;
+  }
+  .caseRows p,
+  .caseFlow li,
+  .caseTools p {
+    font-size: 10.5pt;
+  }
+  .caseRows h3 {
+    font-size: 11pt;
+  }
+  .caseRows section {
+    padding-block: 4mm;
+  }
+  .caseFigure img {
+    object-fit: contain;
+  }
+  .casePage .downloadBrief {
     display: none;
   }
 }

@@ -6,8 +6,8 @@ A first pass at a fulfillment dashboard. All names, status changes and records a
 
 ## Explore
 
-- [Design system](https://paulosantana-design.github.io/foundey-challenge/design-system/) · Interactive component pages, copyable TSX, props and accessibility guidance.
-- [Documentation](https://paulosantana-design.github.io/foundey-challenge/documentation/) · Problem framing, risks, assumptions, priorities and a [two-page submission PDF](public/fulfillment.pdf).
+- [Design system](https://paulosantana-design.github.io/foundey-challenge/design-system/) · Getting started, foundation topics and interactive component pages with copyable TSX, props and accessibility guidance.
+- [Documentation](https://paulosantana-design.github.io/foundey-challenge/documentation/) · Problem framing, risks, assumptions, priorities and a [four-page submission PDF](public/fulfillment.pdf).
 - [Site](https://paulosantana-design.github.io/foundey-challenge/site/) · The dashboard opens on **My tasks**. Switch to **Team tasks**, find order #4821 and choose **Review**, then **Start review**. Return to **My tasks**, choose **Open** and **Finish review**. The resolved task offers **View details**, and **Recent activity** records the handoff. Reset the sample shift under **Settings**.
 
 ## Architecture

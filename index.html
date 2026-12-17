@@ -6,11 +6,6 @@
     <link rel="icon" href="%BASE_URL%mark.svg" />
     <title>Challenge · Foundey</title>
     <script>
-      window.addEventListener("pagereveal", (event) => {
-        if (!event.viewTransition) return;
-        const page = document.documentElement;
-        page.classList.add("page-transition");
-      });
       const systemTheme = matchMedia("(prefers-color-scheme: dark)");
       function applyTheme() {
         const preference = localStorage.getItem("foundey-challenge-theme");

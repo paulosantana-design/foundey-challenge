@@ -93,6 +93,8 @@ try {
     await p.locator("main").waitFor();
     await check();
     await p.goto(root + "design-system/");
+    await p.getByRole("heading", { name: "Getting started", exact: true }).waitFor();
+    await click(p.getByRole("link", { name: "component catalog", exact: true }));
     await p.locator(".gallery").waitFor();
     await check();
     assert.equal(await p.locator(".gallery a").count(), 10);
@@ -126,6 +128,11 @@ try {
     for (const name of ["Color", "Iconography", "Typography"]) assert(await p.getByRole("heading",{name,exact:true}).isVisible());
     assert.equal(await p.locator(".colorGrid > div").count(),18);
     await check();
+    for (const [slug, name] of [["color","Color"],["iconography","Iconography"],["geometry","Shape and motion"],["typography","Typography"]]) {
+      await p.goto(root + "design-system/foundations/" + slug + "/");
+      await p.getByRole("heading", { name, exact:true, level:1 }).waitFor();
+      await check();
+    }
     console.log(width, "px passed");
     await p.close();
   }

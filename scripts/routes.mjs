@@ -19,6 +19,26 @@ const views = [
   "settings",
   "team-comms",
 ];
+// Keep entry URLs available to cached route HTML across Pages deployments.
+const home = "dist/index.html";
+const html = readFileSync(home, "utf8").replace(
+  /assets\/index-([\w-]+)\.(js|css)/g,
+  (asset, version, extension) => {
+    const entry = "assets/app." + extension;
+    copyFileSync("dist/" + asset, "dist/" + entry);
+    return entry + "?v=" + version;
+  },
+);
+writeFileSync(home, html);
+
+// Compatibility entries for the two releases immediately before stable URLs.
+for (const name of ["index-AbDxmqNf.js", "index-D90zkPkj.js"]) {
+  writeFileSync("dist/assets/" + name, 'import "./app.js";');
+}
+for (const name of ["index-bsINRokI.css", "index-B7FzGhym.css"]) {
+  writeFileSync("dist/assets/" + name, '@import "./app.css";');
+}
+
 for (const route of [
   "documentation",
   "design-system",
@@ -31,7 +51,6 @@ for (const route of [
 }
 
 // Only the cover uses the parcel. Keep its preload off deep links.
-const home = "dist/index.html";
 writeFileSync(
   home,
   readFileSync(home, "utf8").replace(

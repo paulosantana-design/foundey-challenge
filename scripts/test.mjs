@@ -52,16 +52,20 @@ try {
     await p.getByRole("searchbox").fill("4821");
     await btn("View details").waitFor();
     await click(btn("Clear search"));
-    for (const path of [
-      "notifications",
-      "orders",
-      "recent-activity",
-      "reports",
-      "settings",
-      "team-comms",
+    for (const [path, name, content] of [
+      ["reports", "Reports", ".record"],
+      ["notifications", "Notifications", "tbody tr"],
+      ["orders", "Orders", "tbody tr"],
+      ["recent-activity", "Recent activity", ".record"],
+      ["settings", "Settings", ".settingsSheet"],
+      ["team-comms", "Team comms", "tbody tr"],
+      ["", "Dashboard", ".summaryMetric"],
     ]) {
-      await p.goto(root + "site/" + path + "/");
-      await p.locator("h1").waitFor();
+      if (await btn("Menu").isVisible()) await click(btn("Menu"));
+      await click(p.getByRole("navigation", { name: "Operations" }).getByRole("link", { name, exact: true }));
+      await p.getByRole("heading", { name, exact: true, level: 1 }).waitFor();
+      await p.locator(content).first().waitFor();
+      if (path === "reports") assert.match(await p.locator("main").innerText(), /Completed reviews/);
       await check();
       if (path === "recent-activity")
         assert.match(

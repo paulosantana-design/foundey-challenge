@@ -48,11 +48,11 @@ try {
     await click(btn("Continue"));
     await click(btn("Finish review"));
     assert.equal(
-      await p.locator(".task").filter({ hasText: "#4821" }).count(),
+      await p.locator(".workRow").filter({ hasText: "#4821" }).count(),
       0,
     );
     await click(btn("View all 5 items"));
-    assert.equal(await p.locator(".task").count(), 5);
+    assert.equal(await p.locator(".workRow").count(), 5);
     await p.getByRole("searchbox").fill("4821");
     await btn("Details").waitFor();
     await click(btn("Clear search"));

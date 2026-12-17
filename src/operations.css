@@ -777,3 +777,93 @@ html:has(.reviewDrawer[open]) {
     max-width: none;
   }
 }
+.workTableWrap {
+  overflow-x: auto;
+  position: relative;
+  max-width: 100%;
+  scrollbar-width: none;
+}
+.workTable {
+  width: 100%;
+  min-width: 735px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+.workTable th,
+.workTable td {
+  white-space: nowrap;
+  padding: 0 10px;
+  border-top: 1px solid var(--hover);
+}
+.workTable th:first-child,
+.workTable td:first-child {
+  padding-left: 0;
+}
+.workTable th:last-child,
+.workTable td:last-child {
+  padding-right: 0;
+}
+.workTable th {
+  background: var(--surface);
+  font-weight: 500;
+  color: var(--muted);
+}
+.workTable th button,
+.itemLink {
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+}
+.workTable th button {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  font-size: 12px;
+}
+.workTable th button:active {
+  cursor: grabbing;
+}
+.workTable th.dropHere {
+  box-shadow: inset 2px 0 var(--focus);
+  background: var(--soft);
+}
+.workTable td {
+  height: 56px;
+  color: var(--muted);
+}
+.compact .workTable td {
+  height: 43px;
+}
+.workTable .itemLink {
+  color: var(--ink);
+  font-weight: 550;
+  cursor: pointer;
+  text-align: left;
+  min-height: 38px;
+}
+.workTable .itemLink:hover {
+  text-decoration: underline;
+}
+.workTable .ui-button {
+  min-width: 0;
+  color: var(--ink);
+  font-size: 13px;
+  padding-inline: 7px;
+}
+.workTable .red {
+  color: var(--red-11);
+}
+.tableAnnounce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(100%);
+  overflow: hidden;
+}

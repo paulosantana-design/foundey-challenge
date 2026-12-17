@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { base, page, sort, FulfillmentBrand } from "./shared";
 import "./operations.css";
+import { WorkTable } from "./work-table";
 import { ReviewDrawer } from "./review-drawer";
 
 const sections = [
@@ -40,7 +41,7 @@ const sections = [
 const site = base + "site/";
 const me = "Alex Morgan";
 const staff = [me, "Jamie Park", "Maya Chen", "Noah Reed"];
-type Item = {
+export type Item = {
   label: string;
   source: "Orders" | "Notifications" | "Team comms";
   time: string;
@@ -170,50 +171,15 @@ export function Operations() {
         : "Review started. You’re listed in Team.",
     );
   }
-  function row(item: Item, index: number) {
-    const Icon = sections.find((s) => s.label === item.source)!.icon;
-    return (
-      <div key={item.label} className="task">
-        <span
-          className={
-            "signal " +
-            (item.done ? "resolved" : item.urgent ? "critical" : "normal")
-          }
-        >
-          {item.done ? <Check size={20} /> : <Icon size={20} />}
-        </span>
-        <div className="taskText">
-          <h3>{item.label}</h3>
-          <div className="meta">
-            <span>{item.source}</span>
-            {!item.done && (
-              <span className={item.urgent ? "red" : ""}>
-                <Clock3 size={13} />
-                {item.time}
-              </span>
-            )}
-            {item.done ? (
-              <span>Reviewed</span>
-            ) : (
-              item.owner && <span>{displayName(item.owner)}</span>
-            )}
-          </div>
-        </div>
-        <Button
-          size="small"
-          variant={index === 0 && !item.owner ? "primary" : "secondary"}
-          onClick={() => choose(item)}
-        >
-          {item.done
-            ? "Details"
-            : item.owner === me
-              ? "Continue"
-              : item.owner || item.source === "Team comms"
-                ? "Open"
-                : "Review"}
-        </Button>
-      </div>
-    );
+  function table(items: Item[]) {
+    return items.length ? (
+      <WorkTable
+        items={items}
+        me={me}
+        onOpen={choose}
+        ownerName={displayName}
+      />
+    ) : null;
   }
   const roster = (names: string[]) =>
     names.map((name) => {
@@ -326,7 +292,7 @@ export function Operations() {
               ) : (
                 <>
                   {roster(people)}
-                  {found.map(row)}
+                  {table(found)}
                 </>
               )}
             </section>
@@ -341,7 +307,7 @@ export function Operations() {
                 </section>
                 <section className="panel">
                   <h2>Unassigned</h2>
-                  {queue.filter((i) => !i.owner).map(row)}
+                  {table(queue.filter((i) => !i.owner))}
                   {!queue.some((i) => !i.owner) && (
                     <p className="empty">All open items have an owner.</p>
                   )}
@@ -362,7 +328,7 @@ export function Operations() {
                       By urgency
                     </span>
                   </div>
-                  {queue.slice(0, all ? undefined : 4).map(row)}
+                  {table(queue.slice(0, all ? undefined : 4))}
                   {!queue.length && <p className="empty">All caught up.</p>}
                   {queue.length > 4 && (
                     <Button
@@ -546,8 +512,8 @@ export function Operations() {
             </div>
           ) : (
             <section className="panel">
-              {sort(shift.items.filter((i) => i.source === current.label)).map(
-                row,
+              {table(
+                sort(shift.items.filter((i) => i.source === current.label)),
               )}
             </section>
           )}

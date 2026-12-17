@@ -9,3 +9,7 @@ Paulo extended the miniature previews to Dark, Light and System, and requested e
 ## Review drawers
 
 Paulo requested rounded drawers with a gentle entrance and exit. This preference applies to fulfillment reviews. The header identifies the item, the body explains the case and next steps, and the footer keeps the action available. Check the full movement, dismissal by keyboard and the layout while the body scrolls on a small screen.
+
+## Work tables
+
+Paulo found the stacked information harder to scan. He requested one line per item and horizontally draggable columns so each worker can choose which field to read first. Use short subjects, align the metadata under headers and remember the chosen order on this device. Verify that reordering keeps subjects, timing, owners and actions aligned across every row. Urgency still determines queue order.

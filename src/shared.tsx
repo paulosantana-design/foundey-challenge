@@ -41,6 +41,7 @@ export function Theme() {
   );
 }
 export function Cover() {
+  const [ready, setReady] = useState(false);
   return (
     <main className="cover">
       <header>
@@ -57,7 +58,7 @@ export function Cover() {
         </div>
         <a
           href={base + "site/"}
-          className="parcel"
+          className={ready ? "parcel ready" : "parcel"}
           aria-label="Open the fulfillment dashboard"
         >
           <img
@@ -66,6 +67,7 @@ export function Cover() {
             height="1086"
             alt="Shipping parcel for order #4821"
             fetchPriority="high"
+            onLoad={() => setReady(true)}
           />
         </a>
         <nav aria-label="Challenge">

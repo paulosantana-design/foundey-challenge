@@ -1,4 +1,4 @@
-import { mkdirSync, copyFileSync } from "node:fs";
+import { mkdirSync, copyFileSync, readFileSync, writeFileSync } from "node:fs";
 const components = [
   "avatar",
   "badge",
@@ -26,3 +26,13 @@ for (const route of [
   mkdirSync("dist/" + route, { recursive: true });
   copyFileSync("dist/index.html", "dist/" + route + "/index.html");
 }
+
+// Only the cover uses the parcel. Keep its preload off deep links.
+const home = "dist/index.html";
+writeFileSync(
+  home,
+  readFileSync(home, "utf8").replace(
+    "</head>",
+    '<link rel="preload" as="image" href="./4821.png" fetchpriority="high"></head>',
+  ),
+);

@@ -33,6 +33,10 @@ for (const [name, path, width, height, dark] of [
       .click();
   await page.locator("main").waitFor({ timeout: 6000 });
   await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() =>
+    Promise.all(Array.from(document.images, (img) => img.decode())),
+  );
+  if (!path) await page.locator(".parcel.ready").waitFor();
   await page.screenshot({ path: dir + "/" + name + ".png", fullPage: true });
   if (name === "doc" && !live) {
     await page

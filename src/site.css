@@ -157,7 +157,12 @@ p {
   transform: translate(2px, -2px);
   color: var(--orange-10);
 }
+.parcel.ready {
+  opacity: 1;
+}
 .parcel {
+  opacity: 0;
+  transition: opacity 200ms ease-out;
   position: relative;
   display: block;
   grid-column: 2;

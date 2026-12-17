@@ -439,3 +439,12 @@ html:has(.ui-dialog[open]) {
   clip-path: inset(100%);
   overflow: hidden;
 }
+.ui-table th,
+.ui-table th[data-moving="aside"] {
+  background: color-mix(in srgb, var(--surface) 60%, var(--soft));
+}
+.ui-table [data-pinned="start"] {
+  inset-inline: 0 auto;
+  text-align: start;
+  width: auto;
+}

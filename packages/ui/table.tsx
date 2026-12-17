@@ -19,6 +19,7 @@ export function Table({
   rows,
   label,
   reorderable = false,
+  pinnedStart,
   pinnedEnd,
   storageKey,
   density = "comfortable",
@@ -27,6 +28,7 @@ export function Table({
   rows: { id: string; cells: Record<string, ReactNode> }[];
   label: string;
   reorderable?: boolean;
+  pinnedStart?: string;
   pinnedEnd?: string;
   storageKey?: string;
   density?: "comfortable" | "compact";
@@ -36,10 +38,17 @@ export function Table({
     ),
     [notice, say] = useState("");
   const region = useRef<HTMLDivElement>(null);
-  const movable = savedOrder.filter((col) => col !== pinnedEnd);
-  const order = pinnedEnd && columns.includes(pinnedEnd) ? [...movable, pinnedEnd] : movable;
+  const movable = savedOrder.filter(
+    (col) => col !== pinnedEnd && col !== pinnedStart,
+  );
+  const arrange = (middle: string[]) => [
+    ...columns.filter((c) => c === pinnedStart),
+    ...middle,
+    ...columns.filter((c) => c === pinnedEnd && c !== pinnedStart),
+  ];
+  const order = arrange(movable);
   const motion = useColumnMotion(region, movable, (moved, col) => {
-    const next = [...moved, ...order.slice(movable.length)];
+    const next = arrange(moved);
     if (next.every((c, i) => c === order[i])) return;
     setOrder(next);
     if (storageKey) localStorage.setItem(storageKey, JSON.stringify(next));
@@ -59,8 +68,19 @@ export function Table({
         <thead>
           <tr>
             {order.map((col) => (
-              <th key={col} scope="col" data-col={col} data-pinned={col === pinnedEnd || undefined}>
-                {reorderable && col !== pinnedEnd ? (
+              <th
+                key={col}
+                scope="col"
+                data-col={col}
+                data-pinned={
+                  col === pinnedStart
+                    ? "start"
+                    : col === pinnedEnd
+                      ? "end"
+                      : undefined
+                }
+              >
+                {reorderable && movable.includes(col) ? (
                   <button
                     aria-label={"Move " + col + " column"}
                     title="Drag to reorder, or use the left and right arrow keys"
@@ -98,7 +118,17 @@ export function Table({
           {rows.map((item) => (
             <tr key={item.id}>
               {order.map((col) => (
-                <td key={col} data-col={col} data-pinned={col === pinnedEnd || undefined}>
+                <td
+                  key={col}
+                  data-col={col}
+                  data-pinned={
+                    col === pinnedStart
+                      ? "start"
+                      : col === pinnedEnd
+                        ? "end"
+                        : undefined
+                  }
+                >
                   {item.cells[col]}
                 </td>
               ))}

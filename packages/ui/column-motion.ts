@@ -25,7 +25,9 @@ export function useColumnMotion<T extends string>(
   } | null>(null);
   const getHeaders = () =>
     Array.from(
-      region.current!.querySelectorAll<HTMLTableCellElement>("th[data-col]:not([data-pinned])"),
+      region.current!.querySelectorAll<HTMLTableCellElement>(
+        "th[data-col]:not([data-pinned])",
+      ),
     );
   function settle(next: T[], col: T) {
     const headers = getHeaders(),
@@ -72,9 +74,12 @@ export function useColumnMotion<T extends string>(
     if (speed) area.scrollLeft += speed;
     const active = s.geometry.find((g) => g.col === s.col)!;
     const delta = Math.max(
-      -active.left,
+      s.geometry[0].left - active.left,
       Math.min(
-        s.geometry.at(-1)!.left + s.geometry.at(-1)!.width - active.width - active.left,
+        s.geometry.at(-1)!.left +
+          s.geometry.at(-1)!.width -
+          active.width -
+          active.left,
         s.x - s.origin + area.scrollLeft - s.scroll,
       ),
     );
@@ -85,7 +90,7 @@ export function useColumnMotion<T extends string>(
     const preview = [...others];
     preview.splice(index, 0, active);
     s.next = preview.map((g) => g.col);
-    let left = 0;
+    let left = s.geometry[0].left;
     for (const g of preview) {
       const shift = g === active ? delta : left - g.left;
       left += g.width;

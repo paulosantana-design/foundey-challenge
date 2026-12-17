@@ -2,7 +2,7 @@ import { UserRound } from "lucide-react";
 
 import { Avatar, Badge, Button, Table } from "@studio/ui";
 import type { Item } from "./operations";
-const columns = ["Item", "Timing", "Owner", "Source", "Action"] as const;
+const columns = ["Items", "Due", "Status", "Owner", "Action"] as const;
 type Column = (typeof columns)[number];
 const storeKey = "foundey-challenge-columns-v1";
 const titles: Record<string, string> = {
@@ -29,7 +29,7 @@ export function WorkTable({
   me: string;
 }) {
   function cell(col: Column, item: Item) {
-    if (col === "Item")
+    if (col === "Items")
       return (
         <button
           className="itemLink"
@@ -56,12 +56,12 @@ export function WorkTable({
           {ownerName(item.owner) || "Unassigned"}
         </span>
       );
-    if (col === "Timing")
+    if (col === "Due")
       return (
         <Badge
           tone={
             item.done
-              ? "success"
+              ? "neutral"
               : item.time.includes("overdue")
                 ? "danger"
                 : item.time === "Due today"
@@ -69,19 +69,20 @@ export function WorkTable({
                   : "neutral"
           }
         >
-          {item.done ? "Reviewed" : item.time}
+          {item.time}
         </Badge>
       );
-    if (col === "Source") return item.source;
+    if (col === "Status")
+      return (
+        <Badge tone={item.done ? "success" : "neutral"}>
+          {item.done ? "Resolved" : item.owner ? "In progress" : "Open"}
+        </Badge>
+      );
     return (
       <Button size="small" variant="secondary" onClick={() => onOpen(item)}>
-        {item.done
-          ? "Details"
-          : item.owner === me
-            ? "Continue"
-            : item.owner || item.source === "Team comms"
-              ? "Open"
-              : "Review"}
+        {item.done || (item.owner && item.owner !== me)
+          ? "View details"
+          : item.action || "Review task"}
       </Button>
     );
   }
@@ -90,6 +91,7 @@ export function WorkTable({
       label="Work items"
       columns={columns}
       storageKey={storeKey}
+      pinnedStart="Items"
       pinnedEnd="Action"
       reorderable
       density={compact ? "compact" : "comfortable"}

@@ -48,12 +48,14 @@ export type Item = {
   source: "Orders" | "Notifications" | "Team comms";
   time: string;
   description: string;
+  action?: string;
   urgent?: boolean;
   owner?: string;
   done?: boolean;
 };
 const initial: Item[] = [
   {
+    action: "Review payment",
     label: "Order #4821 · Payment mismatch blocking fulfillment",
     source: "Orders",
     time: "2h overdue",
@@ -62,6 +64,7 @@ const initial: Item[] = [
       "Fulfillment is on hold. The payment amount differs from the order total. Check the payment record and flag the discrepancy to billing before releasing the order.",
   },
   {
+    action: "Check filing",
     label: "Compliance alert · Annual report due",
     source: "Notifications",
     urgent: true,
@@ -71,13 +74,15 @@ const initial: Item[] = [
       "Check the filing status with the compliance team and confirm whether the annual report has been submitted.",
   },
   {
+    action: "Confirm dispatch",
     label: "Jamie flagged you in “Client escalation”",
     source: "Team comms",
-    time: "3h ago",
+    time: "Due today",
     description:
       "Jamie Park asked, “Can someone confirm the next dispatch time for the client?” Check with dispatch and follow up in the thread.",
   },
   {
+    action: "Check shipping",
     label: "Order #4796 · Rush shipping requested",
     source: "Orders",
     time: "Due tomorrow",
@@ -86,6 +91,7 @@ const initial: Item[] = [
       "The customer requested rush shipping. Check the carrier cutoff before confirming an earlier dispatch.",
   },
   {
+    action: "Check slip",
     label: "Order #4833 · Check packing slip",
     source: "Orders",
     time: "Due tomorrow",
@@ -94,6 +100,7 @@ const initial: Item[] = [
     owner: "Maya Chen",
   },
   {
+    action: "Confirm dock",
     label: "Dock schedule changed",
     source: "Notifications",
     time: "Due Friday",
@@ -101,7 +108,75 @@ const initial: Item[] = [
       "The morning pickup has moved to dock 4. Review the updated schedule and confirm the change with dispatch.",
     owner: "Jamie Park",
   },
+  {
+    label: "#4840 \u00b7 Address confirmation",
+    source: "Orders",
+    action: "Confirm address",
+    time: "1h overdue",
+    owner: "Alex Morgan",
+    done: false,
+    description: "Dispatch is on hold until the apartment number is confirmed.",
+  },
+  {
+    label: "#4841 \u00b7 Carrier cutoff",
+    source: "Orders",
+    action: "Check cutoff",
+    time: "Due today",
+    owner: "Alex Morgan",
+    done: false,
+    description:
+      "Confirm the last pickup with the carrier before promising delivery.",
+  },
+  {
+    label: "#4842 \u00b7 Replacement label",
+    source: "Orders",
+    action: "Check label",
+    time: "Due today",
+    owner: "Alex Morgan",
+    done: false,
+    description: "Check the replacement label against the shipping address.",
+  },
+  {
+    label: "#4843 \u00b7 Split shipment",
+    source: "Orders",
+    action: "Check shipment",
+    time: "Due tomorrow",
+    owner: "Alex Morgan",
+    done: false,
+    description: "Verify the second carton is ready for collection.",
+  },
+  {
+    label: "#4844 \u00b7 Damaged carton",
+    source: "Orders",
+    action: "Review damage",
+    time: "Due tomorrow",
+    owner: "Alex Morgan",
+    done: false,
+    description: "Inspect the carton and request repacking if needed.",
+  },
+  {
+    label: "#4845 \u00b7 Pickup confirmation",
+    source: "Orders",
+    action: "View details",
+    time: "Due today",
+    owner: "Alex Morgan",
+    done: true,
+    description: "Dispatch confirmed collection at dock 4.",
+  },
+  {
+    label: "#4846 \u00b7 Return inspection",
+    source: "Orders",
+    action: "View details",
+    time: "Due today",
+    owner: "Alex Morgan",
+    done: true,
+    description: "The returned unit passed inspection.",
+  },
 ];
+function dueRank(time: string) {
+  if (time.includes("overdue")) return -parseInt(time);
+  return ["Due today", "Due tomorrow", "Due Friday"].indexOf(time);
+}
 const updates = [
   "Maya Chen packed order #4818",
   "Noah Reed printed a label for #4802",
@@ -111,8 +186,8 @@ const key = "foundey-challenge-shift-v1";
 type Shift = { items: Item[]; log: string[] };
 const demo = { items: initial, log: updates };
 const roles = [
-  { label: "Queue", icon: ListOrdered },
-  { label: "Team", icon: UsersRound },
+  { label: "My tasks", icon: ListOrdered },
+  { label: "Team tasks", icon: UsersRound },
 ];
 export function Operations() {
   const [profile, setProfile] = useState(loadProfile);
@@ -127,7 +202,7 @@ export function Operations() {
     [query, search] = useState(""),
     [queuePage, setQueuePage] = useState(1),
     [ordering, setOrdering] = useState("By urgency"),
-    [role, change] = useState("Queue");
+    [role, change] = useState("My tasks");
   const [shift, save] = useState<Shift>(() => {
     const saved: Shift | null = JSON.parse(
       sessionStorage.getItem(key) || "null",
@@ -136,12 +211,19 @@ export function Operations() {
     return {
       ...saved,
       log: saved.log.map((entry) => entry.replaceAll(" \u2014 ", " · ")),
-      items: saved.items.map((item) => {
+      items: initial.map((seed) => {
+        const item = saved.items.find(
+          (entry) => entry.label.replaceAll(" \u2014 ", " · ") === seed.label,
+        );
+        if (!item) return seed;
         const label = item.label.replaceAll(" \u2014 ", " · ");
         return {
+          ...seed,
           ...item,
+          time: seed.time,
           label,
-          owner: item.owner ?? initial.find((seed) => seed.label === label)?.owner,
+          owner:
+            item.owner ?? initial.find((seed) => seed.label === label)?.owner,
         };
       }),
     };
@@ -160,14 +242,21 @@ export function Operations() {
     return () => clearTimeout(t);
   }, [notice]);
   const queue = shift.items.filter((i) => !i.done);
-  const pageCount = Math.max(1, Math.ceil(queue.length / pageSize)),
+  const scoped = shift.items.filter(
+    (item) => role === "Team tasks" || item.owner === me,
+  );
+  const pageCount = Math.max(1, Math.ceil(scoped.length / pageSize)),
     activePage = Math.min(queuePage, pageCount);
   const start = (activePage - 1) * pageSize;
-  const end = Math.min(start + pageSize, queue.length);
+  const end = Math.min(start + pageSize, scoped.length);
   const ordered =
     ordering === "By urgency"
-      ? queue
-      : [...queue].sort((a, b) =>
+      ? [...scoped].sort(
+          (a, b) =>
+            Number(!!a.done) - Number(!!b.done) ||
+            dueRank(a.time) - dueRank(b.time),
+        )
+      : [...scoped].sort((a, b) =>
           (ordering === "By item"
             ? a.label
             : displayName(a.owner) || "Unassigned"
@@ -191,7 +280,7 @@ export function Operations() {
   const people = staff.filter((n) =>
     displayName(n)!.toLowerCase().includes(match),
   );
-  const team = role === "Team";
+
   function update(item: Item) {
     const done = !!item.owner;
     const change = { ...item, owner: me, done };
@@ -315,14 +404,6 @@ export function Operations() {
         <main>
           <div className="between opsTitle">
             <h1>{title}</h1>
-            {dashboard && (
-              <SegmentedControl
-                label="Dashboard view"
-                options={roles}
-                value={role}
-                onChange={change}
-              />
-            )}
           </div>
           {match ? (
             <section className="panel">
@@ -338,62 +419,71 @@ export function Operations() {
               )}
             </section>
           ) : dashboard ? (
-            team ? (
-              <>
-                <section className="panel">
-                  <h2>
-                    Team workload <Badge>{staff.length}</Badge>
-                  </h2>
-                  {roster(staff)}
-                </section>
-                <section className="panel">
-                  <h2>Unassigned</h2>
-                  {table(queue.filter((i) => !i.owner))}
-                  {!queue.some((i) => !i.owner) && (
-                    <p className="empty">All open items have an owner.</p>
-                  )}
-                </section>
-              </>
-            ) : (
-              <>
-                <div className="summaries">
-                  {summaries.map((s) => {
-                    const sample =
-                      s.path === "recent-activity"
-                        ? shift.log
-                        : sort(queue.filter((i) => i.source === s.label)).map(
-                            (i) => i.label,
-                          );
-                    return (
-                      <a
-                        className="panel summary"
-                        key={s.path}
-                        href={site + s.path + "/"}
-                      >
-                        <div className="between">
-                          <s.icon size={19} />
-                          <ArrowUpRight size={16} />
-                        </div>
-                        <h3>
-                          {s.label === "Team comms"
-                            ? "Team updates"
-                            : s.label === "Orders"
-                              ? "Orders (tasks)"
-                              : s.label}
-                        </h3>
-                        <p>{sample[0] || "No pending items"}</p>
-                      </a>
-                    );
-                  })}
-                </div>
-                <section className="panel">
-                  <div className="between panelTitle">
-                    <h2>
-                      Needs your attention{" "}
-                      <Badge tone={queue.length ? "danger" : "success"}>
-                        {queue.length}
-                      </Badge>
-                    </h2>
+            <>
+              <div className="summaries">
+                {summaries.map((s) => {
+                  const sample =
+                    s.path === "recent-activity"
+                      ? shift.log
+                      : sort(queue.filter((i) => i.source === s.label)).map(
+                          (i) => i.label,
+                        );
+                  return (
+                    <a
+                      className="panel summary"
+                      key={s.path}
+                      href={site + s.path + "/"}
+                    >
+                      <div className="between">
+                        <s.icon size={19} />
+                        <ArrowUpRight size={16} />
+                      </div>
+                      <h3>
+                        {s.label === "Team comms"
+                          ? "Team updates"
+                          : s.label === "Orders"
+                            ? "Order tasks"
+                            : s.label}
+                      </h3>
+                      <strong>
+                        {sample.length}{" "}
+                        {s.path === "recent-activity"
+                          ? "events this shift"
+                          : s.path === "orders"
+                            ? "open tasks"
+                            : s.path === "notifications"
+                              ? "open alerts"
+                              : sample.length === 1
+                                ? "open update"
+                                : "open updates"}
+                      </strong>
+                      <p>
+                        {
+                          {
+                            notifications: "Compliance and dock schedules",
+                            orders: "Payment, packing and shipping",
+                            "recent-activity": "Packing, labels and pickups",
+                            "team-comms": "Client escalations and handoffs",
+                          }[s.path]
+                        }
+                      </p>
+                    </a>
+                  );
+                })}
+              </div>
+              <section className="panel">
+                <div className="between panelTitle">
+                  <h2>Tasks</h2>
+                  <div className="taskControls">
+                    <SegmentedControl
+                      label="Task scope"
+                      options={roles}
+                      value={role}
+                      onChange={(v) => {
+                        change(v);
+                        setQueuePage(1);
+                      }}
+                    />
                     <Dropdown
                       label="Sort queue"
                       value={ordering}
@@ -408,24 +498,24 @@ export function Operations() {
                       }}
                     />
                   </div>
-                  {table(ordered.slice(start, end))}
-                  {!queue.length && <p className="empty">All caught up.</p>}
-                  {queue.length > 0 && (
-                    <div className="queuePages">
-                      <span>
-                        {start + 1 === end ? end : (start + 1) + " to " + end} of{" "}
-                        {queue.length} items
-                      </span>
-                      <Pagination
-                        page={activePage}
-                        count={pageCount}
-                        onChange={setQueuePage}
-                      />
-                    </div>
-                  )}
-                </section>
-              </>
-            )
+                </div>
+                {table(ordered.slice(start, end))}
+                {!scoped.length && <p className="empty">All caught up.</p>}
+                {scoped.length > 0 && (
+                  <div className="queuePages">
+                    <span>
+                      {start + 1 === end ? end : start + 1 + " to " + end} of{" "}
+                      {scoped.length} tasks
+                    </span>
+                    <Pagination
+                      page={activePage}
+                      count={pageCount}
+                      onChange={setQueuePage}
+                    />
+                  </div>
+                )}
+              </section>
+            </>
           ) : current.path === "recent-activity" ? (
             <section className="panel">
               {shift.log.map((s, i) => (

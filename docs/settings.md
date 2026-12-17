@@ -25,3 +25,7 @@ Paulo flagged the long dash in the shortcut title as distracting and asked to av
 Paulo requested a fixed Action column. Keep it at the right edge during horizontal scrolling, with a plain header. Pointer and keyboard reordering apply only to the other columns, including when restoring an older layout.
 
 Paulo corrected the sort dropdown indicator. The shared dropdown points down when closed and up when open. This applies specifically to dropdown triggers.
+
+The dashboard opens on My tasks. Paulo requested that scope belong to the Tasks header. Switching to Team tasks changes only the five-row table and its pagination. Items and Action stay pinned at opposite edges. Due describes a deadline and Status describes progress. Resolved work remains available through View details. Cards summarize the type and count of records at their destinations.
+
+Paulo found the header too dark, the scroll unnecessary and the scope switch abrupt. Blend the header toward the surface, fit the content when space permits and slide one selection highlight between adjacent choices. Honor reduced motion.

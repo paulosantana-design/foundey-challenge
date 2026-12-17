@@ -131,6 +131,17 @@
   background: var(--soft);
   color: var(--muted);
 }
+.ui-badge[data-dot] {
+  gap: 6px;
+}
+.ui-badge[data-dot]::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
 .ui-badge.danger {
   background: var(--red-3);
   color: var(--red-11);

@@ -11,12 +11,14 @@ import { Search, X } from "lucide-react";
 export type Tone = "danger" | "neutral" | "success" | "warning";
 export function Badge({
   children,
+  dot = false,
   tone = "neutral",
 }: {
   children: ReactNode;
+  dot?: boolean;
   tone?: Tone;
 }) {
-  return <span className={"ui-badge " + tone}>{children}</span>;
+  return <span className={"ui-badge " + tone} data-dot={dot || undefined}>{children}</span>;
 }
 export function Avatar({
   name,

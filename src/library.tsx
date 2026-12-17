@@ -77,9 +77,10 @@ const specs: Spec[] = [
     defaultValue: "Neutral",
     props: [
       ["children", "ReactNode", "Required"],
+      ["dot", "boolean", "false"],
       ["tone", "danger | neutral | success | warning", "neutral"],
     ],
-    example: (v) => '<Badge tone="' + v + '">' + statuses[v] + "</Badge>",
+    example: (v) => '<Badge dot tone="' + v + '">' + statuses[v] + "</Badge>",
   },
   {
     name: "Button",
@@ -334,7 +335,7 @@ function Sample({
         <Avatar name="Alex Morgan" size={v as "small" | "medium" | "large"} />
       );
     case "badge":
-      return <Badge tone={v as Tone}>{statuses[v]}</Badge>;
+      return <Badge dot tone={v as Tone}>{statuses[v]}</Badge>;
     case "button":
       return (
         <Button

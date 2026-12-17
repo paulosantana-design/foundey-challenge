@@ -74,7 +74,7 @@ export function WorkTable({
       );
     if (col === "Status")
       return (
-        <Badge tone={item.done ? "success" : "neutral"}>
+        <Badge dot tone={item.done ? "success" : "neutral"}>
           {item.done ? "Resolved" : item.owner ? "In progress" : "Open"}
         </Badge>
       );

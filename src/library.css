@@ -159,27 +159,19 @@
   overflow-wrap: anywhere;
   letter-spacing: 0;
 }
-.library table {
-  width: 100%;
-  text-align: left;
-  border-collapse: collapse;
-  overflow-wrap: anywhere;
+.library main > .ui-table-wrap {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.library .ui-table {
   table-layout: fixed;
 }
-.library th,
-.library td {
-  border-bottom: 1px solid var(--line);
-  padding: 13px 6px;
+.library .ui-table :is(td, th) {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
-.library th:nth-child(2) {
-  width: 46%;
-}
-.library th {
-  font-weight: 550;
-  color: var(--muted);
-}
-.library td:nth-child(2) {
-  font-family: monospace;
+.library .ui-table td {
+  padding-block: 8px;
 }
 .source {
   margin-top: 30px;

@@ -777,93 +777,78 @@ html:has(.reviewDrawer[open]) {
     max-width: none;
   }
 }
-.workTableWrap {
-  overflow-x: auto;
-  position: relative;
-  max-width: 100%;
-  scrollbar-width: none;
-}
-.workTable {
-  width: 100%;
-  min-width: 735px;
-  border-collapse: collapse;
-  text-align: left;
-  font-size: 14px;
-}
-.workTable th,
-.workTable td {
-  white-space: nowrap;
-  padding: 0 10px;
-  border-top: 1px solid var(--hover);
-}
-.workTable th:first-child,
-.workTable td:first-child {
-  padding-left: 0;
-}
-.workTable th:last-child,
-.workTable td:last-child {
-  padding-right: 0;
-}
-.workTable th {
-  background: var(--surface);
-  font-weight: 500;
-  color: var(--muted);
-}
-.workTable th button,
-.itemLink {
-  border: none;
-  background: none;
-  color: inherit;
-  font: inherit;
-  padding: 0;
-}
-.workTable th button {
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  display: inline-flex;
+.queuePages,
+.ownerCell {
+  display: flex;
   align-items: center;
-  gap: 4px;
-  min-height: 40px;
-  font-size: 12px;
+  gap: 9px;
 }
-.workTable th button:active {
-  cursor: grabbing;
+.queuePages {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  color: var(--muted);
+  font-size: 13px;
 }
-.workTable th.dropHere {
-  box-shadow: inset 2px 0 var(--focus);
-  background: var(--soft);
-}
-.workTable td {
-  height: 56px;
+.ownerCell i {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--sand-8);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
   color: var(--muted);
 }
-.compact .workTable td {
-  height: 43px;
+.ops .ui-table td .ui-button {
+  min-width: 70px;
 }
-.workTable .itemLink {
-  color: var(--ink);
-  font-weight: 550;
+@media (max-width: 500px) {
+  .panelTitle {
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+  .panelTitle .ui-dropdown button {
+    font-size: 12px;
+  }
+  .queuePages {
+    flex-wrap: wrap;
+  }
+}
+
+.ops .panel:has(.ui-table-wrap) {
+  padding-inline: 0;
+  --table-inset: 24px;
+}
+.ops
+  .panel:has(.ui-table-wrap)
+  > :is(.panelTitle, .queuePages, h2, .empty, .person) {
+  padding-inline: var(--table-inset);
+}
+.ops .ui-table {
+  min-width: 745px;
+}
+.ops .itemLink {
   cursor: pointer;
-  text-align: left;
-  min-height: 38px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 550;
 }
-.workTable .itemLink:hover {
+.ops .itemLink:hover {
   text-decoration: underline;
 }
-.workTable .ui-button {
-  min-width: 0;
-  color: var(--ink);
-  font-size: 13px;
-  padding-inline: 7px;
+.ops .summaries {
+  margin: 0 0 24px;
 }
-.workTable .red {
-  color: var(--red-11);
+@media (max-width: 600px) {
+  .ops .panel:has(.ui-table-wrap) {
+    --table-inset: 16px;
+  }
 }
-.tableAnnounce {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  clip-path: inset(100%);
-  overflow: hidden;
+.ops .ui-table td[data-col="Timing"] .ui-badge {
+  border-radius: 999px;
+  padding: 3px 10px;
 }

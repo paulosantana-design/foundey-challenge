@@ -189,3 +189,6 @@ export function Dialog({
     </dialog>
   );
 }
+export { Dropdown, Pagination } from "./navigation";
+
+export { Table } from "./table";

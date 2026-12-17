@@ -13,3 +13,7 @@ Paulo requested rounded drawers with a gentle entrance and exit. This preference
 ## Work tables
 
 Paulo found the stacked information harder to scan. He requested one line per item and horizontally draggable columns so each worker can choose which field to read first. Use short subjects, align the metadata under headers and remember the chosen order on this device. Verify that reordering keeps subjects, timing, owners and actions aligned across every row. Urgency still determines queue order.
+
+Paulo found the initial column movement poor. The old interaction highlighted a destination and jumped on release. Move the full column under the pointer, slide neighboring columns into their new positions and settle from the release position. Check a reversal mid-drag and a drop at either edge. Paulo also requested pill badges specifically for Timing. Differentiate overdue, due today, other timing and completed reviews using the existing status tones.
+
+Table is a shared library component used for fulfillment work and component props. Use full-width separators with padding inside cells. On the dashboard, the four shortcuts precede the queue. The first page demonstrates empty ownership and a single named worker. Sample assignments also appear in Team. Apply pill badges to Timing and bordered buttons to Action. A dropdown controls sorting across the queue and pagination advances four items at a time.

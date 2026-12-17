@@ -19,6 +19,9 @@ import {
   Code2,
 } from "lucide-react";
 import {
+  Dropdown,
+  Pagination,
+  Table,
   Avatar,
   Badge,
   Button,
@@ -129,6 +132,50 @@ const specs: Spec[] = [
       "</Button>\n  </Dialog>\n</>",
   },
   {
+    name: "Dropdown",
+    slug: "dropdown",
+    icon: List,
+    intro: "Choose one option from a labeled menu.",
+    apply:
+      "Use for mutually exclusive choices when space is limited. Supply an icon and label for each option.",
+    access:
+      "Arrow keys move focus. Enter selects and Escape returns focus to the trigger.",
+    choices: ["Disabled", "Enabled"],
+    defaultValue: "Enabled",
+    props: [
+      ["disabled", "boolean", "false"],
+      ["label", "string", "Required"],
+      ["onChange", "(value: string) => void", "Required"],
+      ["options", "{ icon, label }[]", "Required"],
+      ["value", "string", "Required"],
+    ],
+    example: (v) =>
+      'const [value, setValue] = useState("List")\nreturn <Dropdown label="Layout" options={[{label: "Grid", icon: Grid2X2}, {label: "List", icon: List}]} value={value} onChange={setValue}' +
+      (v === "disabled" ? " disabled" : "") +
+      " />",
+  },
+  {
+    name: "Pagination",
+    slug: "pagination",
+    icon: Rows3,
+    intro: "Navigate between pages of a collection.",
+    apply:
+      "Sort and filter the complete collection before dividing it into pages. Keep the current page within the available range.",
+    access:
+      "Buttons announce their page numbers. The current page is marked and unavailable directions are disabled.",
+    choices: ["First page", "Last page"],
+    defaultValue: "First page",
+    props: [
+      ["count", "number", "Required"],
+      ["onChange", "(page: number) => void", "Required"],
+      ["page", "number (one-based)", "Required"],
+    ],
+    example: (v) =>
+      "const [page, setPage] = useState(" +
+      (v === "last page" ? 3 : 1) +
+      ")\nreturn <Pagination count={3} page={page} onChange={setPage} />",
+  },
+  {
     name: "Search field",
     slug: "search-field",
     icon: Search,
@@ -195,6 +242,30 @@ const specs: Spec[] = [
       (v === "on") +
       ')\nreturn (\n  <Switch label="Compact rows" checked={compact}\n    onChange={setCompact} />\n)',
   },
+  {
+    name: "Table",
+    slug: "table",
+    icon: Rows3,
+    intro: "Align comparable values across rows and columns.",
+    apply:
+      "Use stable row identifiers and unique column labels. Enable column movement when readers have different priorities. Provide a storage key to remember their order.",
+    access:
+      "Focus a header and use the left or right arrow key to move its column. Escape cancels a drag.",
+    choices: ["Comfortable", "Compact"],
+    defaultValue: "Comfortable",
+    props: [
+      ["columns", "readonly string[]", "Required"],
+      ["density", "comfortable | compact", "comfortable"],
+      ["label", "string", "Required"],
+      ["reorderable", "boolean", "false"],
+      ["rows", "{ id, cells }[]", "Required"],
+      ["storageKey", "string", "Optional"],
+    ],
+    example: (v) =>
+      '<Table label="Team" columns={["Name", "Role"]} density="' +
+      v +
+      '" reorderable rows={[{id:"alex",cells:{Name:"Alex",Role:"Lead"}},{id:"maya",cells:{Name:"Maya",Role:"Associate"}}]} />',
+  },
 ];
 const statuses: Record<string, string> = {
   neutral: "Standard",
@@ -225,7 +296,37 @@ function Sample({
     spec.slug === "segmented-control" ? "List" : v === "filled" ? "Alex" : "",
   );
   const [flag, toggle] = useState(v === "on");
+  const [currentPage, setPage] = useState(v === "last page" ? 3 : 1);
   switch (spec.slug) {
+    case "dropdown":
+      return (
+        <Dropdown
+          label="Layout"
+          options={[
+            { label: "Grid", icon: Grid2X2 },
+            { label: "List", icon: List },
+          ]}
+          value={value || "List"}
+          onChange={set}
+          disabled={v === "disabled"}
+        />
+      );
+    case "pagination":
+      return <Pagination count={3} page={currentPage} onChange={setPage} />;
+    case "table":
+      return (
+        <Table
+          label="Team"
+          columns={["Name", "Role"]}
+          density={v === "compact" ? "compact" : "comfortable"}
+          reorderable
+          rows={[
+            { id: "alex", cells: { Name: "Alex", Role: "Lead" } },
+            { id: "maya", cells: { Name: "Maya", Role: "Associate" } },
+          ]}
+        />
+      );
+
     case "avatar":
       return (
         <Avatar name="Alex Morgan" size={v as "small" | "medium" | "large"} />
@@ -294,11 +395,13 @@ function snippet(spec: Spec, v: string, small: boolean, disabled: boolean) {
     .replace("DISABLED", disabled ? " disabled" : "");
   const deps = [
     code.includes("useState") ? 'import { useState } from "react"' : "",
-    spec.slug === "segmented-control"
-      ? "import { Grid2X2, List" +
-        (v === "three options" ? ", Users" : "") +
-        ' } from "lucide-react"'
-      : "",
+    spec.slug === "dropdown"
+      ? 'import { Grid2X2, List } from "lucide-react"'
+      : spec.slug === "segmented-control"
+        ? "import { Grid2X2, List" +
+          (v === "three options" ? ", Users" : "") +
+          ' } from "lucide-react"'
+        : "",
     "import { " +
       (name === "Dialog" ? "Button, " : "") +
       name +
@@ -355,7 +458,7 @@ function Intro() {
       </div>
       <h1>Components</h1>
       <p className="lead">
-        Seven reusable controls and indicators. Each example runs the same React
+        Ten reusable controls and indicators. Each example runs the same React
         code as the fulfillment prototype.
       </p>
       <div className="gallery">
@@ -440,24 +543,15 @@ function Entry({ spec }: { spec: Spec }) {
       <h2>Accessibility</h2>
       <p>{spec.access}</p>
       <h2>Props</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Property</th>
-            <th>Type</th>
-            <th>Default</th>
-          </tr>
-        </thead>
-        <tbody>
-          {spec.props.map((row) => (
-            <tr key={row[0]}>
-              {row.map((val) => (
-                <td key={val}>{val}</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <Table
+        key={spec.slug}
+        label={spec.name + " properties"}
+        columns={["Property", "Type", "Default"]}
+        rows={spec.props.map(([property, type, initial]) => ({
+          id: property,
+          cells: { Property: property, Type: type, Default: initial },
+        }))}
+      />
       <a
         href={repo + "/blob/main/packages/ui/index.tsx"}
         className="inline source"

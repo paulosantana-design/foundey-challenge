@@ -4,9 +4,12 @@ const components = [
   "badge",
   "button",
   "dialog",
+  "dropdown",
+  "pagination",
   "search-field",
   "segmented-control",
   "switch",
+  "table",
 ];
 const views = [
   "notifications",

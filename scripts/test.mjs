@@ -48,11 +48,14 @@ try {
     await click(btn("Continue"));
     await click(btn("Finish review"));
     assert.equal(
-      await p.locator(".workRow").filter({ hasText: "#4821" }).count(),
+      await p
+        .locator(".ui-table tbody tr")
+        .filter({ hasText: "#4821" })
+        .count(),
       0,
     );
-    await click(btn("View all 5 items"));
-    assert.equal(await p.locator(".workRow").count(), 5);
+    await click(btn("Next page"));
+    assert.equal(await p.locator(".ui-table tbody tr").count(), 1);
     await p.getByRole("searchbox").fill("4821");
     await btn("Details").waitFor();
     await click(btn("Clear search"));
@@ -88,7 +91,7 @@ try {
     await p.goto(root + "design-system/");
     await p.locator(".gallery").waitFor();
     await check();
-    assert.equal(await p.locator(".gallery a").count(), 7);
+    assert.equal(await p.locator(".gallery a").count(), 10);
     await click(btn("Dark"));
     assert.equal(await p.locator("html").getAttribute("class"), "dark");
     const urls = await p

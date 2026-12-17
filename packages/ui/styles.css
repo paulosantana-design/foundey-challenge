@@ -31,7 +31,12 @@
 [class^="ui-"] * {
   box-sizing: border-box;
 }
-:where([class^="ui-"], .ui-search input, .ui-search button, .ui-segments button) {
+:where(
+  [class^="ui-"],
+  .ui-search input,
+  .ui-search button,
+  .ui-segments button
+) {
   font-family: var(--ui-font);
   font-size: 14px;
   letter-spacing: -0.015em;
@@ -281,4 +286,142 @@ html:has(.ui-dialog[open]) {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+.ui-dropdown {
+  position: relative;
+  display: inline-flex;
+  color: var(--ink);
+}
+.ui-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: inherit;
+  background: var(--surface);
+  cursor: pointer;
+}
+.ui-dropdown button:hover {
+  background: var(--soft);
+}
+.ui-dropdown button[aria-expanded="true"] > svg:last-child {
+  transform: rotate(90deg);
+}
+.ui-dropdown [role="menu"] {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 5px);
+  min-width: 160px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  box-shadow: 0 6px 18px #0002;
+  z-index: 5;
+}
+.ui-dropdown [role="menu"] button {
+  width: 100%;
+  border: 0;
+}
+.ui-dropdown [role="menu"] button svg:last-child:not(:first-child) {
+  margin-left: auto;
+}
+.ui-pagination,
+.ui-pagination > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.ui-pagination .ui-button {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 5px;
+}
+
+.ui-table-wrap {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ui-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 14px;
+}
+.ui-table :is(th, td) {
+  padding-inline: 12px;
+  border-block-start: 1px solid var(--line);
+  white-space: nowrap;
+}
+.ui-table :is(th, td):first-child {
+  padding-inline-start: var(--table-inset, 16px);
+}
+.ui-table :is(th, td):last-child {
+  padding-inline-end: var(--table-inset, 16px);
+}
+.ui-table th {
+  height: 40px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 550;
+}
+.ui-table th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  padding: 0;
+}
+.ui-table th button:active {
+  cursor: grabbing;
+}
+.ui-table td {
+  height: 56px;
+  color: var(--ink);
+}
+.compactTable .ui-table td {
+  height: 44px;
+}
+.ui-table [data-moving] {
+  position: relative;
+  background: var(--surface);
+}
+.ui-table [data-moving="aside"] {
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ui-table [data-moving="held"] {
+  z-index: 2;
+  background: var(--soft);
+  box-shadow:
+    inset 1px 0 var(--line),
+    inset -1px 0 var(--line);
+}
+.ui-table th[data-moving="held"] {
+  box-shadow:
+    inset 1px 0 var(--line),
+    inset -1px 0 var(--line),
+    inset 0 2px var(--ink);
+}
+.ui-table:has([data-moving]) {
+  user-select: none;
+}
+.tableAnnounce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(100%);
+  overflow: hidden;
 }

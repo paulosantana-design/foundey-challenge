@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { base, page, sort, FulfillmentBrand } from "./shared";
 import "./operations.css";
+import { Dropdown, Pagination } from "@studio/ui";
 import { WorkTable } from "./work-table";
 import { ReviewDrawer } from "./review-drawer";
 
@@ -64,6 +65,7 @@ const initial: Item[] = [
     source: "Notifications",
     urgent: true,
     time: "Due today",
+    owner: "Maya Chen",
     description:
       "Check the filing status with the compliance team and confirm whether the annual report has been submitted.",
   },
@@ -78,6 +80,7 @@ const initial: Item[] = [
     label: "Order #4796 — Rush shipping requested",
     source: "Orders",
     time: "Due tomorrow",
+    owner: "Noah Reed",
     description:
       "The customer requested rush shipping. Check the carrier cutoff before confirming an earlier dispatch.",
   },
@@ -121,11 +124,22 @@ export function Operations() {
     sections.find((s) => s.path === (page[1] || "")) || sections[0];
   const [drawer, setDrawer] = useState(false),
     [query, search] = useState(""),
-    [all, expand] = useState(false),
+    [queuePage, setQueuePage] = useState(1),
+    [ordering, setOrdering] = useState("By urgency"),
     [role, change] = useState("Queue");
-  const [shift, save] = useState<Shift>(
-    () => JSON.parse(sessionStorage.getItem(key) || "null") || demo,
-  );
+  const [shift, save] = useState<Shift>(() => {
+    const saved: Shift | null = JSON.parse(
+      sessionStorage.getItem(key) || "null",
+    );
+    if (!saved) return demo;
+    return {
+      ...saved,
+      items: saved.items.map((i) => ({
+        ...i,
+        owner: i.owner ?? initial.find((seed) => seed.label === i.label)?.owner,
+      })),
+    };
+  });
   const [compact, toggle] = useState(
     () => localStorage.getItem(key + "-compact") === "true",
   );
@@ -140,6 +154,23 @@ export function Operations() {
     return () => clearTimeout(t);
   }, [notice]);
   const queue = shift.items.filter((i) => !i.done);
+  const pageCount = Math.max(1, Math.ceil(queue.length / 4)),
+    activePage = Math.min(queuePage, pageCount);
+  const ordered =
+    ordering === "By urgency"
+      ? queue
+      : [...queue].sort((a, b) =>
+          (ordering === "By item"
+            ? a.label
+            : displayName(a.owner) || "Unassigned"
+          ).localeCompare(
+            ordering === "By item"
+              ? b.label
+              : displayName(b.owner) || "Unassigned",
+            "pt-BR",
+            { numeric: true },
+          ),
+        );
   const match = query.trim().toLowerCase();
   const found = sort(
     shift.items.filter((i) =>
@@ -178,6 +209,8 @@ export function Operations() {
         me={me}
         onOpen={choose}
         ownerName={displayName}
+        photo={profile.photo}
+        compact={compact}
       />
     ) : null;
   }
@@ -315,35 +348,6 @@ export function Operations() {
               </>
             ) : (
               <>
-                <section className="panel">
-                  <div className="between panelTitle">
-                    <h2>
-                      Needs your attention{" "}
-                      <Badge tone={queue.length ? "danger" : "success"}>
-                        {queue.length}
-                      </Badge>
-                    </h2>
-                    <span className="inline">
-                      <Clock3 size={14} />
-                      By urgency
-                    </span>
-                  </div>
-                  {table(queue.slice(0, all ? undefined : 4))}
-                  {!queue.length && <p className="empty">All caught up.</p>}
-                  {queue.length > 4 && (
-                    <Button
-                      variant="ghost"
-                      className="more"
-                      aria-expanded={all}
-                      onClick={() => expand(!all)}
-                    >
-                      {all
-                        ? "Show fewer items"
-                        : "View all " + queue.length + " items"}
-                      <ChevronRight size={16} />
-                    </Button>
-                  )}
-                </section>
                 <div className="summaries">
                   {summaries.map((s) => {
                     const sample =
@@ -374,6 +378,45 @@ export function Operations() {
                     );
                   })}
                 </div>
+                <section className="panel">
+                  <div className="between panelTitle">
+                    <h2>
+                      Needs your attention{" "}
+                      <Badge tone={queue.length ? "danger" : "success"}>
+                        {queue.length}
+                      </Badge>
+                    </h2>
+                    <Dropdown
+                      label="Sort queue"
+                      value={ordering}
+                      options={[
+                        { label: "By item", icon: ListOrdered },
+                        { label: "By owner", icon: UsersRound },
+                        { label: "By urgency", icon: Clock3 },
+                      ]}
+                      onChange={(v) => {
+                        setOrdering(v);
+                        setQueuePage(1);
+                      }}
+                    />
+                  </div>
+                  {table(ordered.slice((activePage - 1) * 4, activePage * 4))}
+                  {!queue.length && <p className="empty">All caught up.</p>}
+                  {queue.length > 0 && (
+                    <div className="queuePages">
+                      <span>
+                        {(activePage - 1) * 4 + 1}–
+                        {Math.min(activePage * 4, queue.length)} of{" "}
+                        {queue.length} items
+                      </span>
+                      <Pagination
+                        page={activePage}
+                        count={pageCount}
+                        onChange={setQueuePage}
+                      />
+                    </div>
+                  )}
+                </section>
               </>
             )
           ) : current.path === "recent-activity" ? (

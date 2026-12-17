@@ -30,6 +30,7 @@ import { Dropdown, Pagination } from "@studio/ui";
 import { WorkTable } from "./work-table";
 import { ReviewDrawer } from "./review-drawer";
 
+const pageSize = 5;
 const sections = [
   { label: "Dashboard", icon: LayoutDashboard, path: "" },
   { label: "Notifications", icon: Bell, path: "notifications" },
@@ -159,8 +160,10 @@ export function Operations() {
     return () => clearTimeout(t);
   }, [notice]);
   const queue = shift.items.filter((i) => !i.done);
-  const pageCount = Math.max(1, Math.ceil(queue.length / 4)),
+  const pageCount = Math.max(1, Math.ceil(queue.length / pageSize)),
     activePage = Math.min(queuePage, pageCount);
+  const start = (activePage - 1) * pageSize;
+  const end = Math.min(start + pageSize, queue.length);
   const ordered =
     ordering === "By urgency"
       ? queue
@@ -405,13 +408,12 @@ export function Operations() {
                       }}
                     />
                   </div>
-                  {table(ordered.slice((activePage - 1) * 4, activePage * 4))}
+                  {table(ordered.slice(start, end))}
                   {!queue.length && <p className="empty">All caught up.</p>}
                   {queue.length > 0 && (
                     <div className="queuePages">
                       <span>
-                        {(activePage - 1) * 4 + 1}{" to "}
-                        {Math.min(activePage * 4, queue.length)} of{" "}
+                        {start + 1 === end ? end : (start + 1) + " to " + end} of{" "}
                         {queue.length} items
                       </span>
                       <Pagination

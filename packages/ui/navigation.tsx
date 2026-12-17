@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useId, type ComponentType } from "react";
-import { Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { Check, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "./index";
 export function Dropdown({
   label,
@@ -78,7 +78,7 @@ export function Dropdown({
       >
         <selected.icon size={15} />
         {value}
-        <ChevronRight size={14} />
+        <ChevronDown size={14} aria-hidden="true" />
       </button>
       {open && (
         <div id={id} role="menu" aria-label={label}>

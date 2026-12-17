@@ -308,7 +308,7 @@ html:has(.ui-dialog[open]) {
   background: var(--soft);
 }
 .ui-dropdown button[aria-expanded="true"] > svg:last-child {
-  transform: rotate(90deg);
+  transform: rotate(180deg);
 }
 .ui-dropdown [role="menu"] {
   position: absolute;

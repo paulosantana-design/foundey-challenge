@@ -35,3 +35,5 @@ Paulo referenced compact status labels with a leading dot and requested a smalle
 Paulo revised the Actions column alignment. Keep the column pinned on the right, align its header and button boxes to the same left edge, and give all buttons the same width across pages. Left-align button labels. This supersedes the earlier right-alignment direction.
 
 The Tasks toolbar places sorting on the left of the scope switch. Paulo requested equal optical height and a shared centerline. In progress uses blue, Open uses neutral gray and Resolved uses green.
+
+Paulo found the dashboard counts hard to see. Group each icon with its category title, give the count the largest type and put the explanatory line below the metric.

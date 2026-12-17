@@ -435,18 +435,17 @@ export function Operations() {
                       href={site + s.path + "/"}
                     >
                       <div className="between">
-                        <s.icon size={19} />
-                        <ArrowUpRight size={16} />
-                      </div>
-                      <h3>
+                        <h3><s.icon size={17} aria-hidden="true" />
                         {s.label === "Team comms"
                           ? "Team updates"
                           : s.label === "Orders"
                             ? "Order tasks"
                             : s.label}
                       </h3>
-                      <strong>
-                        {sample.length}{" "}
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </div>
+                      <div className="summaryMetric">
+                        <strong>{sample.length}</strong>{" "}
                         {s.path === "recent-activity"
                           ? "events this shift"
                           : s.path === "orders"
@@ -456,7 +455,7 @@ export function Operations() {
                               : sample.length === 1
                                 ? "open update"
                                 : "open updates"}
-                      </strong>
+                      </div>
                       <p>
                         {
                           {

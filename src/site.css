@@ -171,7 +171,8 @@ p {
   isolation: isolate;
   transform: translate(3%, -2%);
 }
-.parcel img {
+.parcelSurface {
+  position: relative;
   display: block;
   width: 100%;
   height: auto;
@@ -191,8 +192,8 @@ p {
   transform: rotate(-5deg);
   z-index: -1;
 }
-.parcel:hover img,
-.parcel:focus-visible img {
+.parcel:hover .parcelSurface,
+.parcel:focus-visible .parcelSurface {
   transform: translateY(-2%) rotate(-4deg);
 }
 .top {
@@ -361,5 +362,69 @@ p {
   .paper footer {
     margin-top: 15px;
     font-size: 10pt;
+  }
+}
+
+.parcelSurface img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.parcelPrint {
+  position: absolute;
+  left: 33%;
+  top: 68%;
+  width: 23%;
+  aspect-ratio: 6110 / 2047;
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  background: #302218;
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+  transform-origin: 0 0;
+  transform: skewY(-18deg);
+}
+.fulfillmentBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  font: 500 14px/1.2 var(--ui-font);
+  letter-spacing: -0.025em;
+}
+.fulfillmentBrand img {
+  width: 72px;
+  height: auto;
+}
+.fulfillmentBrand > span {
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+  color: var(--muted);
+}
+.amazonReversed,
+.dark .amazonStandard {
+  display: none;
+}
+.dark .amazonReversed {
+  display: block;
+}
+@media (max-width: 500px) {
+  .cover footer .fulfillmentBrand {
+    gap: 8px;
+    font-size: 12px;
+  }
+  .cover footer .fulfillmentBrand img {
+    width: 57px;
+  }
+  .cover footer .fulfillmentBrand > span {
+    padding-left: 8px;
+  }
+}
+@media print {
+  .dark .amazonStandard {
+    display: block;
+  }
+  .dark .amazonReversed {
+    display: none;
   }
 }

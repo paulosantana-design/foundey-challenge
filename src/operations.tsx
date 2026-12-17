@@ -26,7 +26,7 @@ import {
   PanelLeft,
   CircleAlert,
 } from "lucide-react";
-import { base, page, sort, Theme } from "./shared";
+import { base, page, sort, Theme, FulfillmentBrand } from "./shared";
 import "./operations.css";
 
 const sections = [
@@ -245,7 +245,7 @@ export function Operations() {
     <div className={"ops" + (compact ? " compact" : "")}>
       <aside className="rail">
         <a href={site} className="opsBrand">
-          <b>OPS</b>Fulfillment
+          <FulfillmentBrand />
         </a>
         <Button
           className="mobileMenu"

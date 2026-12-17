@@ -31,18 +31,6 @@
   padding: 0 10px;
   flex: none;
 }
-.opsBrand b {
-  background: var(--ink);
-  color: var(--surface);
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  width: 37px;
-  height: 37px;
-  font-size: 13px;
-  letter-spacing: -0.04em;
-  font-weight: 750;
-}
 .railBody {
   display: flex;
   flex: 1;

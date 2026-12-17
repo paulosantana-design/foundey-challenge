@@ -40,6 +40,19 @@ export function Theme() {
     </Button>
   );
 }
+export function FulfillmentBrand() {
+  return (
+    <span className="fulfillmentBrand">
+      <img className="amazonStandard" src={base + "amazon.png"} alt="Amazon" />
+      <img
+        className="amazonReversed"
+        src={base + "amazon-reversed.png"}
+        alt="Amazon"
+      />
+      <span>Fulfillment</span>
+    </span>
+  );
+}
 export function Cover() {
   const [ready, setReady] = useState(false);
   return (
@@ -61,14 +74,21 @@ export function Cover() {
           className={ready ? "parcel ready" : "parcel"}
           aria-label="Open the fulfillment dashboard"
         >
-          <img
-            src={base + "4821.png"}
-            width="1448"
-            height="1086"
-            alt="Shipping parcel for order #4821"
-            fetchPriority="high"
-            onLoad={() => setReady(true)}
-          />
+          <span className="parcelSurface">
+            <img
+              src={base + "4821.png"}
+              width="1448"
+              height="1086"
+              alt="Amazon shipping parcel for order #4821"
+              fetchPriority="high"
+              onLoad={() => setReady(true)}
+            />
+            <span
+              className="parcelPrint"
+              aria-hidden="true"
+              style={{ maskImage: "url(" + base + "amazon.png)" }}
+            />
+          </span>
         </a>
         <nav aria-label="Challenge">
           {links.map(({ label, url, icon: Icon }) => (
@@ -82,7 +102,7 @@ export function Cover() {
       </section>
       <footer>
         <strong>Paulo Santana</strong>
-        <span>Amazon Fulfillment</span>
+        <FulfillmentBrand />
       </footer>
     </main>
   );

@@ -1,4 +1,4 @@
-import { Header, base } from "./shared";
+import { FulfillmentBrand, Header, base } from "./shared";
 import { ArrowUpRight, Download } from "lucide-react";
 export function Documentation() {
   return (
@@ -13,10 +13,7 @@ export function Documentation() {
           </a>
         </div>
         <div className="intro">
-          <div className="kicker">
-            <i />
-            Amazon Fulfillment
-          </div>
+          <FulfillmentBrand />
           <h1>Who’s handling order #4821?</h1>
           <p>
             A payment mismatch has held up the order for two hours. It’s already

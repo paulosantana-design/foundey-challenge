@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ArrowUpRight, Download } from "lucide-react";
 import { Header, base, repo } from "./shared";
 import "./submission.css";
@@ -12,180 +13,96 @@ const resources = [
   ["Live prototype", live + "site/"],
 ];
 
-function Folio({ section, number }: { section: string; number: string }) {
-  return (
-    <header className="caseFolio">
-      <span>Amazon Fulfillment</span>
-      <span>
-        {section} <b>{number} / 04</b>
-      </span>
-    </header>
-  );
+function Masthead() {
+  return <header className="caseMasthead">
+    <img className="wordmark caseWordmark" src={base + "foundey.png"} alt="Foundey" />
+    <time dateTime="2026-12">December 2026</time>
+  </header>;
+}
+
+function Chapter({ section, number, title, children }: {
+  section: string; number: string; title: string; children: ReactNode;
+}) {
+  return <article className="casePage">
+    <Masthead />
+    <h2 className="caseTitle">{title}</h2>
+    <div className="chapterBody">{children}</div>
+    <footer className="caseFooter">
+      <span>{section}</span><span>{number} / 05</span><span>Paulo Santana</span>
+    </footer>
+  </article>;
 }
 
 export function Documentation() {
-  return (
-    <>
-      <Header title="Documentation" />
-      <main className="submission">
-        <article className="casePage caseCover">
-          <img className="wordmark caseWordmark" src={base + "foundey.png"} alt="Foundey" />
-          <h1 className="caseCoverTitle">
-            <span>Senior Product Designer</span> Challenge
-          </h1>
-          <footer className="caseCoverCredit">
-            <strong>Amazon Fulfillment</strong>
-            <span>Paulo Santana</span>
-          </footer>
-        </article>
+  return <>
+    <Header title="Documentation" />
+    <main className="submission">
+      <article className="casePage caseCover">
+        <Masthead />
+        <h1 className="caseCoverTitle"><span>Senior Product Designer</span> Challenge</h1>
+        <footer className="caseCoverCredit"><strong>Amazon Fulfillment</strong><span>Paulo Santana</span></footer>
+      </article>
 
-        <article className="casePage">
-          <Folio section="Problem" number="02" />
-          <h2 className="caseTitle">Task priority and ownership</h2>
-          <p className="caseLead">
-            The brief describes two problems with the fulfillment dashboard. Workers
-            have trouble identifying what needs their attention first. Managers
-            have trouble seeing what each worker is doing.
-          </p>
-          <div className="caseRows">
-            <section>
-              <h3>Worker’s view</h3>
-              <p>
-                Orders, notifications, team messages and recent activity describe
-                different parts of the same shift. A worker scanning them needs
-                to distinguish an order that requires action from an update
-                about work someone has already done.
-              </p>
-            </section>
-            <section>
-              <h3>Manager’s view</h3>
-              <p>
-                A deadline tells the manager when an order is due. It leaves
-                open whether anyone has taken responsibility. Two people could
-                investigate the same payment discrepancy while another order
-                misses its shipping cutoff.
-              </p>
-            </section>
-            <section>
-              <h3>Design priority</h3>
-              <p>
-                I focused on the point when a worker picks up a task. The worker
-                needs to know which order comes first, and the manager needs to
-                see who claimed it. Both decisions depend on the same task record.
-              </p>
-            </section>
-            <section>
-              <h3>Assumptions</h3>
-              <p>
-                A task can have one owner at a time, the team can see assignments,
-                and deadlines are reliable enough to order the queue. These were
-                assumptions for the prototype.
-              </p>
-            </section>
-          </div>
-        </article>
+      <Chapter section="Problem" number="02" title="Task priority and ownership">
+        <p className="caseLead">The fulfillment dashboard already ranked work by urgency. A worker could see that a payment mismatch was holding up order #4821. A manager looking at the same row could not tell whether anyone was handling it.</p>
+        <figure className="caseFigure originalFigure">
+          <img src={base + "brief-queue.png"} alt="The supplied queue combines order exceptions, compliance alerts and team messages. Its first row shows order #4821 and a Review action." />
+          <figcaption>Original dashboard, detail from the challenge brief.</figcaption>
+        </figure>
+        <div className="caseRows">
+          <section><h3>Worker</h3><p>All three entries ask for attention. To choose one, the worker has to read each description and work out which tasks belong to them. If two people investigate the payment, another order could miss its cutoff.</p></section>
+          <section><h3>Manager</h3><p>The original row shows a deadline and a Review button. It gives the manager no owner or review status to check. Finding out who is investigating the payment can mean interrupting the team.</p></section>
+          <section><h3>Design priority</h3><p>I focused on the moment a worker claims a task. It is the point where the worker’s next action also answers the manager’s question about ownership.</p></section>
+          <section><h3>Assumptions</h3><p>One person owns a task at a time. Teammates can see assignments, and due times are reliable enough to sort open work.</p></section>
+        </div>
+      </Chapter>
 
-        <article className="casePage">
-          <Folio section="Solution" number="03" />
-          <h2 className="caseTitle">The task queue</h2>
-          <p className="caseLead">
-            The dashboard opens on My tasks, with the worker’s assignments
-            ordered by urgency. Team tasks includes colleagues’ assignments and
-            unclaimed work. Switching views updates the table and its pagination.
-            The four summaries above it continue to show the whole shift.
-          </p>
-          <figure className="caseFigure">
-            <img
-              src={base + "task-handoff.png"}
-              alt="The Team tasks table shows five tasks ordered by urgency, with their deadlines, status, owners, actions and pagination."
-            />
-            <figcaption>
-              Order #4821 is overdue, still open and waiting for someone to
-              claim it.
-            </figcaption>
-          </figure>
-          <h3 className="caseSub">How the assignment changes</h3>
-          <ol className="caseFlow">
-            <li><strong>Open.</strong> Order #4821 has a payment discrepancy and no owner.
-              Review opens a drawer with the order details.</li>
-            <li><strong>In progress.</strong> When Alex Morgan selects Start review,
-              the order appears in My tasks. The team sees Alex in the Owner column.</li>
-            <li><strong>Resolved.</strong> Finish review records the change in Recent
-              activity. The table now offers View details for the completed task.</li>
-          </ol>
-          <a className="caseLink" href={live + "site/"}>
-            Dashboard prototype <ArrowUpRight size={16} />
-          </a>
-        </article>
+      <Chapter section="Solution" number="03" title="The dashboard at shift start">
+        <p className="caseLead">I separated the shift overview from the work queue. A worker can check the volume of work across the team, then go straight to their own assignments.</p>
+        <figure className="caseFigure countFigure"><img src={base + "shift-counts.png"} alt="Four dashboard shortcuts with prominent counts and smaller category labels." />
+          <figcaption>Eight open order tasks is a workload signal. I set the count in large type and paired each smaller label with its icon so the worker can scan the numbers and still tell what each one measures.</figcaption>
+        </figure>
+        <h3>The task list opens on My tasks</h3>
+        <p>My tasks shows the worker’s assignments in urgency order. Team tasks adds colleagues’ work and unclaimed tasks. I placed the switch inside the table header so workers can tell which list they are changing. The four counts still describe the whole shift.</p>
+        <figure className="caseFigure"><img src={base + "task-handoff.png"} alt="Team tasks selected. The first of five visible tasks is order #4821, two hours overdue, open and unassigned." />
+          <figcaption>Team tasks, first page. The order name anchors the row on the left. Its deadline, review status and owner can be compared vertically.</figcaption>
+        </figure>
+        <section className="queueNote"><h3>Five rows at a time</h3><p>The footer reads “1 to 5 of 13 tasks.” Workers can see that eight more tasks follow without scrolling inside the table. Sorting the full queue before pagination keeps the most urgent open work on page one.</p></section>
+      </Chapter>
 
-        <article className="casePage">
-          <Folio section="Process" number="04" />
-          <h2 className="caseTitle">Design process</h2>
-          <p className="caseLead">
-            I used the supplied dashboard and the two complaints in the brief
-            to define a sample shift. I reviewed the prototype from the worker’s
-            and manager’s perspectives as it was built.
-          </p>
-          <div className="caseRows">
-            <section>
-              <h3>Table revisions</h3>
-              <p>
-                The first queue mixed deadlines, updates and assignments. I
-                separated Due, Status and Owner into columns, then moved the scope
-                selector inside Tasks. Items and Actions stay at the edges while
-                workers can reorder the middle columns.
-              </p>
-            </section>
-            <section>
-              <h3>Handoff</h3>
-              <p>
-                I used the same React components and design tokens in the
-                dashboard and in a white-label design system. Each component
-                page documents its variants, props and usage with a working example.
-              </p>
-            </section>
-            <section>
-              <h3>Validation plan</h3>
-              <p>
-                The records are illustrative. In a session with two workers and
-                a manager, I would observe which order the workers pick up first
-                and ask the manager to identify its owner after assignment.
-              </p>
-            </section>
+      <Chapter section="Solution" number="04" title="Assigning order #4821">
+        <p className="caseLead">The first row in Team tasks shows two reasons to act: the order is two hours overdue and has no owner. Opening the review keeps the queue in place while the worker checks the discrepancy.</p>
+        <div className="caseWalkthrough">
+          <figure className="caseFigure"><img src={base + "order-review.png"} alt="Review drawer for order #4821. It shows the payment discrepancy, owner, deadline, review steps and Start review action." /></figure>
+          <div className="caseSteps">
+            <section><h3>Review</h3><p>Alex opens the drawer. The payment differs from the order total. The review asks Alex to compare the records and flag the difference to billing.</p></section>
+            <section><h3>Start review</h3><p>This action assigns the task to Alex. It appears in My tasks, and the team sees Alex Morgan beside In progress. Opening the drawer alone does not claim the task.</p></section>
+            <section><h3>Finish review</h3><p>Alex can resume the task with Open. Finishing the review changes its status to Resolved and adds an entry to Recent activity. The row then offers View details.</p></section>
           </div>
-          <h3 className="caseSub">AI-assisted workflow</h3>
-          <div className="caseTools">
-            <div>
-              <img src={base + "tool-chatgpt.png"} alt="" />
-              <p>
-                <strong>ChatGPT</strong>Benchmarking and comparison of dashboard
-                patterns.
-              </p>
-            </div>
-            <div>
-              <img src={base + "tool-codex.png"} alt="" />
-              <p>
-                <strong>Codex</strong>Implementation, browser checks and handoff
-                documentation under my direction.
-              </p>
-            </div>
-          </div>
-          <section className="briefLinks">
-            <h3 className="caseSub">Project links</h3>
-            <div>
-              {resources.map(([label, url]) => (
-                <a className="caseLink" key={url} href={url} target={url === repo ? "_blank" : undefined} rel={url === repo ? "noopener noreferrer" : undefined}>
-                  {label}
-                  <ArrowUpRight size={14} />
-                </a>
-              ))}
-            </div>
-            <a className="downloadBrief" href={base + "fulfillment.pdf"} download>
-              <Download size={16} /> Download PDF
-            </a>
-          </section>
-        </article>
-      </main>
-    </>
-  );
+        </div>
+        <a className="caseLink flowLink" href={live + "site/"}>Open the dashboard prototype <ArrowUpRight size={15} /></a>
+      </Chapter>
+
+      <Chapter section="Process" number="05" title="Design decisions and craft">
+        <p className="caseLead">I reviewed the prototype first as a worker choosing an order, then as a manager checking its owner. My craft review followed the same row across states, checking what moved, what stayed aligned and whether the next action was clear.</p>
+        <div className="caseRows processRows">
+          <section><h3>Table structure</h3><p>I gave deadlines their own column and added an explicit owner so workers could compare orders across rows. The order name and action stay at the edges. Workers can move the middle columns to suit the way they scan.</p></section>
+          <section><h3>Pixel perfect alignment</h3><p>I used the same right inset for the scope selector and the action buttons. Every action has the same width and a centered label, so the column holds its alignment as Review changes to Open or View details.</p></section>
+          <section><h3>Visual consistency</h3><p>Search, sorting and the task selector share an 8 px corner radius. I kept their geometry in a white-label React library so the prototype and the documented examples use the same controls.</p></section>
+          <section><h3>Next validation</h3><p>I would ask two workers to choose a task at shift start, then ask a manager who owns #4821 after one worker claims it. I would look for duplicate attempts and check whether the manager can identify the owner unaided.</p></section>
+        </div>
+        <h3>AI-assisted workflow</h3>
+        <p>I directed the design and reviewed the changes in the browser.</p>
+        <div className="caseTools">
+          <div><img src={base + "tool-chatgpt.png"} alt="" /><p><strong>ChatGPT</strong>Benchmarking dashboard patterns.</p></div>
+          <div><img src={base + "tool-codex.png"} alt="" /><p><strong>Codex</strong>Implementation, browser checks and handoff documentation.</p></div>
+        </div>
+        <section className="briefLinks"><h3>Project links</h3><div>{resources.map(([label, url]) =>
+          <a className="caseLink" key={url} href={url} target={url === repo ? "_blank" : undefined} rel={url === repo ? "noopener noreferrer" : undefined}>{label}<ArrowUpRight size={13} /></a>
+        )}</div>
+          <a className="downloadBrief" href={base + "fulfillment.pdf"} download><Download size={15} /> Download PDF</a>
+        </section>
+      </Chapter>
+    </main>
+  </>;
 }

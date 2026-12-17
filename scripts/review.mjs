@@ -31,6 +31,20 @@ if (!live && (process.argv.length === 2 || process.argv.includes("doc"))) {
       section.panel:has(.taskControls) { box-shadow: none !important; }
     `,
   });
+  await detail.locator(".summaries").screenshot({
+    path: "public/shift-counts.png", omitBackground: true,
+    style: `:is(html, body, div, main):has(.summaries) { background: transparent !important; }
+      .summaries .summary { box-shadow: none !important; }`,
+  });
+  await detail.setViewportSize({width: 1150, height: 700});
+  await panel.getByRole("button", {name:"Review", exact:true}).first().click();
+  await detail.locator(".reviewDrawer").screenshot({
+    path: "public/order-review.png", animations:"disabled", omitBackground:true,
+    style: `html, body { background: transparent !important; }
+      body > #root .ops { visibility: hidden; }
+      .reviewDrawer { visibility: visible; box-shadow: none !important; }
+      .reviewDrawer::backdrop { background: transparent !important; }`,
+  });
   await detail.close();
 }
 const page = await browser.newPage({ reducedMotion: "reduce" });
@@ -60,9 +74,9 @@ for (const [name, path, width, height, dark] of [
   await page.locator("main").waitFor({ timeout: 6000 });
   await page.evaluate(() => document.fonts.ready);
   if (name === "doc" && !live) {
-    await page.route("**/task-handoff.png", (route) =>
+    for (const asset of ["task-handoff.png", "shift-counts.png", "order-review.png"]) await page.route("**/" + asset, (route) =>
       route.fulfill({
-        path: "public/task-handoff.png",
+        path: "public/" + asset,
         contentType: "image/png",
       }),
     );

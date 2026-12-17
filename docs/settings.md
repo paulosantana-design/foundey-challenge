@@ -41,3 +41,5 @@ Paulo found the dashboard counts hard to see. Group each icon with its category 
 Paulo requested standard action labels. Review starts the review flow for unassigned work. Open shows work in progress, with completion available to its owner. View details shows resolved work. The Items column and drawer describe the individual task.
 
 Paulo refined the card metric to show the number alone. The heading identifies the category and the description below provides context.
+
+After Paulo questioned the card order, the dashboard follows the operator’s workflow: Order tasks for execution, Notifications for exceptions, Team updates for coordination and Recent activity for history. Keyboard and mobile reading order follow the same sequence.

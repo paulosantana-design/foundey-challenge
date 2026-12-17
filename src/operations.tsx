@@ -40,6 +40,9 @@ const sections = [
   { label: "Settings", icon: Settings, path: "settings" },
   { label: "Team comms", icon: MessagesSquare, path: "team-comms" },
 ];
+const summaries = ["orders", "notifications", "team-comms", "recent-activity"].map(
+  (path) => sections.find((section) => section.path === path)!,
+);
 const site = base + "site/";
 const me = "Alex Morgan";
 const staff = [me, "Jamie Park", "Maya Chen", "Noah Reed"];
@@ -330,11 +333,6 @@ export function Operations() {
       );
     });
   const dashboard = !current.path && !match;
-  const summaries = sections.filter((s) =>
-    ["notifications", "orders", "recent-activity", "team-comms"].includes(
-      s.path,
-    ),
-  );
   const title = match ? "Search results" : current.label;
   return (
     <div className={"ops" + (compact ? " compact" : "")}>

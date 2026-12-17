@@ -14,6 +14,8 @@ Edit the supplied photograph to be instantly recognizable as an actual Amazon Pr
 
 ## Submission review, 17 December
 
-Paulo requested an editorial cover and white pages after reviewing the gray panel and clipped queue in the first submission. The parcel on the cover introduces order #4821. The solution page shows the complete first page of Team tasks with its own border and pagination. Review the rasterized PDF to confirm both bottom corners, the footer and the single outer edge are visible.
+Paulo requested an editorial cover and white pages after reviewing the gray panel and clipped queue in the first submission. The first editorial cover used the parcel to introduce order #4821. The solution page shows the complete first page of Team tasks with its own border and pagination. Review the rasterized PDF to confirm both bottom corners, the footer and the single outer edge are visible.
 
 Paulo asked for an orientation page and peer navigation groups for foundations and components. Getting started now explains consumption and token use. The workspace package name appears in integration instructions, while the design credit names Paulo and the process page records the AI assistance.
+
+In the subsequent submission review, Paulo requested a text-only case cover with the challenge title, project and author. His feedback on pages two and three was that they sounded like a pitch. The revised case describes the two complaints, the observable assignment flow and the design revisions in that order. The dashboard illustration is captured against transparency. Verify the pixels outside its rounded corners in the exported figure and on the white PDF page.

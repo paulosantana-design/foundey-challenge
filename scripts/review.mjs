@@ -22,7 +22,15 @@ if (!live && (process.argv.length === 2 || process.argv.includes("doc"))) {
     .filter({
       has: detail.getByRole("heading", { name: "Tasks", exact: true }),
     });
-  await panel.screenshot({ path: "public/task-handoff.png", animations: "disabled" });
+  await panel.screenshot({
+    path: "public/task-handoff.png",
+    animations: "disabled",
+    omitBackground: true,
+    style: `
+      :is(html, body, div, main):has(section.panel .taskControls) { background: transparent !important; }
+      section.panel:has(.taskControls) { box-shadow: none !important; }
+    `,
+  });
   await detail.close();
 }
 const page = await browser.newPage({ reducedMotion: "reduce" });
@@ -67,7 +75,7 @@ for (const [name, path, width, height, dark] of [
   if (!path) await page.locator(".parcel.ready").waitFor();
   await page.screenshot({ path: dir + "/" + name + ".png", fullPage: true });
   if (name === "doc" && !live) {
-    await page.evaluate(() => { document.title = "Amazon Fulfillment | Product Designer Challenge | Paulo Santana"; });
+    await page.evaluate(() => { document.title = "Amazon Fulfillment | Senior Product Designer Challenge | Paulo Santana"; });
     await page.pdf({
       tagged: true,
       path: "public/fulfillment.pdf",

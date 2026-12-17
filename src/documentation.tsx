@@ -15,7 +15,7 @@ const resources = [
 function Folio({ section, number }: { section: string; number: string }) {
   return (
     <header className="caseFolio">
-      <span>Amazon fulfillment</span>
+      <span>Amazon Fulfillment</span>
       <span>
         {section} <b>{number} / 04</b>
       </span>
@@ -29,98 +29,69 @@ export function Documentation() {
       <Header title="Documentation" />
       <main className="submission">
         <article className="casePage caseCover">
-          <header className="caseFolio">
-            <img src={base + "foundey.png"} alt="Foundey" />
-            <span>December 2026</span>
-          </header>
-          <div className="caseCoverTitle">
-            <p>Product Designer</p>
-            <h1>Challenge</h1>
-          </div>
-          <img
-            className="caseParcel"
-            src={base + "prime-4821.webp"}
-            alt="Amazon parcel with shipping label #4821"
-          />
+          <h1 className="caseCoverTitle">
+            <span>Senior Product Designer</span> Challenge
+          </h1>
           <div className="caseCoverCredit">
-            <div>
-              <h2>Amazon fulfillment</h2>
-              <p>Helping a worker decide which order to pick up next.</p>
-            </div>
-            <span>
-              Paulo Santana
-              <br />
-              Product design
-            </span>
+            <h2>Amazon Fulfillment</h2>
+            <span>Paulo Santana</span>
           </div>
-          <a className="downloadBrief" href={base + "fulfillment.pdf"} download>
-            <Download size={16} /> Download PDF
-          </a>
         </article>
 
         <article className="casePage">
-          <Folio section="The challenge" number="02" />
-          <h2 className="caseTitle">
-            What needs my
-            <br />
-            attention first?
-          </h2>
+          <Folio section="Problem" number="02" />
+          <h2 className="caseTitle">Task priority and ownership</h2>
           <p className="caseLead">
-            At the start of a shift, the dashboard brings orders, notifications,
-            recent activity and team messages into one place. Workers still have
-            to decide which signal calls for action.
+            The brief describes two problems with the fulfillment dashboard. Workers
+            have trouble identifying what needs their attention first. Managers
+            have trouble seeing what each worker is doing.
           </p>
-          <blockquote>
-            <p>“I never know what needs my attention first.”</p>
-            <cite>Fulfillment worker, challenge brief</cite>
-          </blockquote>
           <div className="caseRows">
             <section>
-              <h3>What is at risk?</h3>
+              <h3>Worker’s view</h3>
               <p>
-                A payment mismatch can hold an order past its shipping cutoff.
-                If ownership is unclear, two people might investigate the same
-                order while another waits.
+                Orders, notifications, team messages and recent activity describe
+                different parts of the same shift. A worker scanning them needs
+                to distinguish an order that requires action from an update
+                about work someone has already done.
               </p>
             </section>
             <section>
-              <h3>Who needs visibility?</h3>
+              <h3>Manager’s view</h3>
               <p>
-                The worker needs a short list of commitments. The shift lead
-                needs to see what each person has taken on and which urgent
-                orders still need an owner.
+                A deadline tells the manager when an order is due. It leaves
+                open whether anyone has taken responsibility. Two people could
+                investigate the same payment discrepancy while another order
+                misses its shipping cutoff.
               </p>
             </section>
             <section>
-              <h3>What comes first?</h3>
+              <h3>Design priority</h3>
               <p>
-                I prioritized the moment someone picks up a task. Recording
-                ownership at that point also gives the lead a current view of
-                the shift.
+                I focused on the point when a worker picks up a task. The worker
+                needs to know which order comes first, and the manager needs to
+                see who claimed it. Both decisions depend on the same task record.
               </p>
             </section>
             <section>
-              <h3>Working assumptions</h3>
+              <h3>Assumptions</h3>
               <p>
-                Each task can have one accountable owner. Deadlines are reliable
-                enough to rank open work, and teammates can see one another’s
-                assignments.
+                A task can have one owner at a time, the team can see assignments,
+                and deadlines are reliable enough to order the queue. These were
+                assumptions for the prototype.
               </p>
             </section>
           </div>
         </article>
 
         <article className="casePage">
-          <Folio section="The solution" number="03" />
-          <h2 className="caseTitle">
-            One queue.
-            <br />
-            Two views of the shift.
-          </h2>
+          <Folio section="Solution" number="03" />
+          <h2 className="caseTitle">The task queue</h2>
           <p className="caseLead">
-            My tasks opens with the worker’s assignments. Team tasks includes
-            unclaimed work and colleagues’ tasks. The switch sits inside the
-            table so its scope is visible.
+            The dashboard opens on My tasks, with the worker’s assignments
+            ordered by urgency. Team tasks includes colleagues’ assignments and
+            unclaimed work. Switching views updates the table and its pagination.
+            The four summaries above it continue to show the whole shift.
           </p>
           <figure className="caseFigure">
             <img
@@ -132,67 +103,52 @@ export function Documentation() {
               claim it.
             </figcaption>
           </figure>
-          <h3 className="caseSub">Follow order #4821</h3>
+          <h3 className="caseSub">How the assignment changes</h3>
           <ol className="caseFlow">
-            <li>
-              <strong>Review the blocker.</strong> Choose Review in Team tasks.
-              The drawer shows the payment discrepancy alongside the order
-              context.
-            </li>
-            <li>
-              <strong>Claim the task.</strong> Start review assigns it to the
-              current worker. The lead sees the owner and the In progress
-              status.
-            </li>
-            <li>
-              <strong>Finish the handoff.</strong> Open the order from My tasks
-              and finish the review. The action becomes View details, and Recent
-              activity records the change.
-            </li>
+            <li><strong>Open.</strong> Order #4821 has a payment discrepancy and no owner.
+              Review opens a drawer with the order details.</li>
+            <li><strong>In progress.</strong> When Alex Morgan selects Start review,
+              the order appears in My tasks. The team sees Alex in the Owner column.</li>
+            <li><strong>Resolved.</strong> Finish review records the change in Recent
+              activity. The table now offers View details for the completed task.</li>
           </ol>
           <a className="caseLink" href={live + "site/"}>
-            Try the flow in the prototype <ArrowUpRight size={16} />
+            Dashboard prototype <ArrowUpRight size={16} />
           </a>
         </article>
 
         <article className="casePage">
-          <Folio section="Process and tools" number="04" />
-          <h2 className="caseTitle">
-            From a wireframe
-            <br />
-            to a working shift.
-          </h2>
+          <Folio section="Process" number="04" />
+          <h2 className="caseTitle">Design process</h2>
           <p className="caseLead">
-            I led the product decisions and reviewed each iteration in the
-            running prototype. A recurring question guided the edits: can a
-            worker see what is due, who owns it and what to do next?
+            I used the supplied dashboard and the two complaints in the brief
+            to define a sample shift. I reviewed the prototype from the worker’s
+            and manager’s perspectives as it was built.
           </p>
           <div className="caseRows">
             <section>
-              <h3>Design decisions</h3>
+              <h3>Table revisions</h3>
               <p>
-                I separated deadline from status, kept the task name and action
-                fixed, and let workers reorder the middle columns. Five rows per
-                page make the queue easy to scan. Review, Open and View details
-                give each state a predictable action.
+                The first queue mixed deadlines, updates and assignments. I
+                separated Due, Status and Owner into columns, then moved the scope
+                selector inside Tasks. Items and Actions stay at the edges while
+                workers can reorder the middle columns.
               </p>
             </section>
             <section>
-              <h3>Beyond the brief</h3>
+              <h3>Handoff</h3>
               <p>
-                I built a white-label system alongside the prototype. Both use
-                the same React components and tokens. Each component has a
-                working example, variants and code. The public repository
-                connects the design decisions to the implementation.
+                I used the same React components and design tokens in the
+                dashboard and in a white-label design system. Each component
+                page documents its variants, props and usage with a working example.
               </p>
             </section>
             <section>
-              <h3>Next validation</h3>
+              <h3>Validation plan</h3>
               <p>
-                With two workers and a lead, I would observe how quickly they
-                spot the overdue order, whether two people try to claim it, and
-                whether the lead can identify its owner. The prototype uses
-                sample records.
+                The records are illustrative. In a session with two workers and
+                a manager, I would observe which order the workers pick up first
+                and ask the manager to identify its owner after assignment.
               </p>
             </section>
           </div>
@@ -214,7 +170,7 @@ export function Documentation() {
             </div>
           </div>
           <section className="briefLinks">
-            <h3 className="caseSub">Explore the work</h3>
+            <h3 className="caseSub">Project links</h3>
             <div>
               {resources.map(([label, url]) => (
                 <a className="caseLink" key={url} href={url} target={url === repo ? "_blank" : undefined} rel={url === repo ? "noopener noreferrer" : undefined}>
@@ -223,6 +179,9 @@ export function Documentation() {
                 </a>
               ))}
             </div>
+            <a className="downloadBrief" href={base + "fulfillment.pdf"} download>
+              <Download size={16} /> Download PDF
+            </a>
           </section>
         </article>
       </main>

@@ -70,12 +70,19 @@ try {
         );
       if (path === "settings") {
         await click(btn("Reset sample shift"));
+        const save = p.locator(".opsTitle").getByRole("button", { name: "Save changes" });
+        assert(await save.isDisabled());
         await click(p.getByText("Compact", { exact: true }));
-        assert(
-          await p
-            .getByRole("radio", { name: "Compact", exact: true })
-            .isChecked(),
-        );
+        assert(await save.isEnabled());
+        await p.reload();
+        assert(await p.getByRole("radio", { name: "Comfortable", exact: true }).isChecked());
+        await p.getByLabel("First name", { exact: true }).fill("Sam");
+        await click(p.getByText("Compact", { exact: true }));
+        await click(save);
+        await p.reload();
+        assert(await p.getByRole("radio", { name: "Compact", exact: true }).isChecked());
+        assert.equal(await p.getByLabel("First name", { exact: true }).inputValue(), "Sam");
+        assert(await save.isDisabled());
       }
     }
     await p.goto(root + "documentation/");

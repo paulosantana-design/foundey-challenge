@@ -249,7 +249,7 @@ const specs: Spec[] = [
     icon: Rows3,
     intro: "Align comparable values across rows and columns.",
     apply:
-      "Use stable row identifiers and unique column labels. Enable column movement when readers have different priorities. Provide a storage key to remember their order. Place sorting and scope controls in the table header and paginate the filtered rows. Set pinnedStart or pinnedEnd to keep a column at its respective edge while scrolling or reordering.",
+      "Use stable row identifiers and unique column labels. Enable column movement when readers have different priorities. Provide a storage key to remember their order. When the table fills a rounded panel, clip the first and last edges to the panel radius and omit the extra top rule. Place sorting and scope controls in the table header and paginate the filtered rows. Set pinnedStart or pinnedEnd to keep a column at its respective edge while scrolling or reordering.",
     access:
       "Focus a movable header and use the left or right arrow key to move its column. Escape cancels a drag.",
     choices: ["Comfortable", "Compact"],

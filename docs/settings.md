@@ -2,7 +2,7 @@
 
 Paulo identified section grouping as the quality he liked in the supplied account reference. He requested square wireframes that explain the available row types and show the selected option. This supersedes the compact-row switch for fulfillment settings.
 
-The implementation groups account identity, appearance preferences and sample data. Both previews show the same four tasks in the same width. Only their vertical padding changes. Check that the selected outline, checkmark and keyboard focus are visible in both themes and that a saved choice changes task spacing after navigation.
+The implementation groups account identity, appearance preferences and sample data. Both previews show the same four tasks in the same width. Only their vertical padding changes. Check that the selected outline and keyboard focus are visible in both themes and that a saved choice changes task spacing after navigation.
 
 Paulo extended the miniature previews to Dark, Light and System, and requested editable profile details and a photo. Theme previews share one dashboard composition. System follows the device while the page is open. Account edits are saved explicitly in this browser and update the current worker’s identity throughout the prototype.
 
@@ -49,3 +49,5 @@ Paulo flagged uneven space inside the task scope switch. Each option sizes to it
 Paulo clarified that the alignment reference is the Tasks panel. Measure 12px from its outer top and right edges to the scope control and align the right edge of Actions buttons to it. The 24px panel radius steps down to 12px on the controls and 8px on the selected option. Summary cards now use a quiet icon and title above the count; the explanatory line was removed.
 
 The search and profile header uses its vertical inset on all four sides: 17px on desktop and 16px on smaller screens.
+
+Paulo flagged clipped corners, a doubled top rule and inconsistent panel widths on the supporting pages. Match the Settings sheet to the page grid; clip standalone tables to the panel corners and separate only adjacent rows. Appearance previews identify selection with an inset border. Account, photo, theme and density are drafts until Save changes in the page header is activated. Reset sample shift is a separate immediate command.

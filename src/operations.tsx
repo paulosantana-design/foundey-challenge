@@ -1,4 +1,4 @@
-import { Account, ProfileAvatar, loadProfile } from "./account";
+import { Account, ProfileAvatar, profileKey, loadProfile } from "./account";
 import { useState, useEffect } from "react";
 import {
   Avatar,
@@ -13,7 +13,6 @@ import {
   ArrowUpRight,
   Bell,
   ChartNoAxesCombined,
-  Check,
   ChevronRight,
   Clock3,
   LayoutDashboard,
@@ -40,9 +39,12 @@ const sections = [
   { label: "Settings", icon: Settings, path: "settings" },
   { label: "Team comms", icon: MessagesSquare, path: "team-comms" },
 ];
-const summaries = ["orders", "notifications", "team-comms", "recent-activity"].map(
-  (path) => sections.find((section) => section.path === path)!,
-);
+const summaries = [
+  "orders",
+  "notifications",
+  "team-comms",
+  "recent-activity",
+].map((path) => sections.find((section) => section.path === path)!);
 const site = base + "site/";
 const me = "Alex Morgan";
 const staff = [me, "Jamie Park", "Maya Chen", "Noah Reed"];
@@ -220,6 +222,40 @@ export function Operations() {
   const [compact, toggle] = useState(
     () => localStorage.getItem(key + "-compact") === "true",
   );
+  const [draft, setDraft] = useState(profile);
+  const [draftTheme, setDraftTheme] = useState(theme);
+  const [draftCompact, setDraftCompact] = useState(compact);
+  const [photoBusy, setPhotoBusy] = useState(false);
+  const dirty =
+    JSON.stringify(draft) !== JSON.stringify(profile) ||
+    theme !== draftTheme ||
+    compact !== draftCompact;
+  function submitSettings(event: React.FormEvent) {
+    event.preventDefault();
+    const next = {
+      ...draft,
+      first: draft.first.trim(),
+      last: draft.last.trim(),
+    };
+    if (!next.first || !next.last) {
+      say("Enter a first and last name.");
+      return;
+    }
+    try {
+      localStorage.setItem(profileKey, JSON.stringify(next));
+      localStorage.setItem("foundey-challenge-theme", draftTheme);
+      localStorage.setItem(key + "-compact", String(draftCompact));
+    } catch {
+      say("Unable to save settings on this device.");
+      return;
+    }
+    setProfile(next);
+    setDraft(next);
+    setTheme(draftTheme);
+    toggle(draftCompact);
+    window.dispatchEvent(new Event("themechange"));
+    say("Settings saved.");
+  }
   const [chosen, choose] = useState<Item | null>(null);
   const [notice, say] = useState("");
   useEffect(() => {
@@ -388,6 +424,15 @@ export function Operations() {
         <main>
           <div className="between opsTitle">
             <h1>{title}</h1>
+            {current.path === "settings" && !match && (
+              <Button
+                type="submit"
+                form="page-settings"
+                disabled={!dirty || photoBusy}
+              >
+                Save changes
+              </Button>
+            )}
           </div>
           {match ? (
             <section className="panel">
@@ -419,19 +464,19 @@ export function Operations() {
                       href={site + s.path + "/"}
                     >
                       <div className="between">
-                        <h3><s.icon size={15} aria-hidden="true" />
-                        {s.label === "Team comms"
-                          ? "Team updates"
-                          : s.label === "Orders"
-                            ? "Order tasks"
-                            : s.label}
-                      </h3>
+                        <h3>
+                          <s.icon size={15} aria-hidden="true" />
+                          {s.label === "Team comms"
+                            ? "Team updates"
+                            : s.label === "Orders"
+                              ? "Order tasks"
+                              : s.label}
+                        </h3>
                         <ArrowUpRight size={15} aria-hidden="true" />
                       </div>
                       <div className="summaryMetric">
                         <strong>{sample.length}</strong>
                       </div>
-
                     </a>
                   );
                 })}
@@ -505,8 +550,17 @@ export function Operations() {
               ))}
             </section>
           ) : current.path === "settings" ? (
-            <div className="settingsSheet">
-              <Account profile={profile} onSave={setProfile} />
+            <form
+              className="settingsSheet"
+              id="page-settings"
+              onSubmit={submitSettings}
+            >
+              <Account
+                draft={draft}
+                set={setDraft}
+                busy={photoBusy}
+                loading={setPhotoBusy}
+              />
               <section>
                 <h2>Appearance</h2>
                 <fieldset className="densityOptions">
@@ -519,15 +573,8 @@ export function Operations() {
                           <input
                             type="radio"
                             name="theme"
-                            checked={theme === value}
-                            onChange={() => {
-                              localStorage.setItem(
-                                "foundey-challenge-theme",
-                                value,
-                              );
-                              window.dispatchEvent(new Event("themechange"));
-                              setTheme(value);
-                            }}
+                            checked={draftTheme === value}
+                            onChange={() => setDraftTheme(value)}
                           />
                           <span
                             className={
@@ -543,12 +590,7 @@ export function Operations() {
                               <em />
                             </span>
                           </span>
-                          <span className="densityLabel">
-                            {label}
-                            <span aria-hidden="true">
-                              {theme === value && <Check size={12} />}
-                            </span>
-                          </span>
+                          <span className="densityLabel">{label}</span>
                         </label>
                       );
                     })}
@@ -564,14 +606,8 @@ export function Operations() {
                           <input
                             type="radio"
                             name="density"
-                            checked={compact === dense}
-                            onChange={() => {
-                              toggle(dense);
-                              localStorage.setItem(
-                                key + "-compact",
-                                String(dense),
-                              );
-                            }}
+                            checked={draftCompact === dense}
+                            onChange={() => setDraftCompact(dense)}
                           />
                           <span
                             aria-hidden="true"
@@ -589,12 +625,7 @@ export function Operations() {
                               ))}
                             </span>
                           </span>
-                          <span className="densityLabel">
-                            {label}
-                            <span aria-hidden="true">
-                              {compact === dense && <Check size={12} />}
-                            </span>
-                          </span>
+                          <span className="densityLabel">{label}</span>
                         </label>
                       );
                     })}
@@ -614,7 +645,7 @@ export function Operations() {
                   Reset sample shift
                 </Button>
               </section>
-            </div>
+            </form>
           ) : (
             <section className="panel">
               {table(

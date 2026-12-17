@@ -1,0 +1,75 @@
+.foundationPage section {
+  margin-block: 40px;
+  scroll-margin-top: 20px;
+}
+.foundationPage section > p {
+  max-width: 72ch;
+  margin-block: 10px 18px;
+}
+.colorGrid,
+.iconGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+  gap: 10px;
+}
+.colorGrid > div,
+.iconGrid > div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.colorGrid i {
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  margin-bottom: 6px;
+}
+.foundationPage small,
+.foundationPage code {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.iconGrid span {
+  height: 28px;
+  display: flex;
+  align-items: center;
+}
+.typeList > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.typeList > div > div {
+  display: grid;
+}
+.foundationPage .coverSpecimen {
+  font: 600 42px/1.1 var(--display-font);
+  color: var(--ink);
+  margin-bottom: 4px;
+  letter-spacing: -0.045em;
+}
+
+.foundationCode {
+  padding: 16px 20px;
+  background: #181818;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+.foundationCode code {
+  color: #f1f0ef;
+}
+
+.library aside nav .foundationAnchor {
+  display: block;
+  padding: 5px 12px 5px 41px;
+  font-size: 13px;
+  line-height: 1.4;
+}

@@ -1,3 +1,4 @@
+import { Foundations } from "./foundations";
 import { useState, type ReactNode } from "react";
 import {
   ArrowUpRight,
@@ -478,29 +479,7 @@ function Intro() {
           </a>
         ))}
       </div>
-      <section className="foundations">
-        <h2>Foundations</h2>
-        <p>
-          Import the workspace styles once. Light and dark use Radix Colors.
-          Override semantic variables on a wrapper to apply a brand without
-          changing component code.
-        </p>
-        <div className="swatches">
-          {["action", "focus", "ink", "line", "muted", "page", "surface"].map(
-            (token) => (
-              <div key={token}>
-                <i style={{ background: "var(--" + token + ")" }} />
-                --{token}
-              </div>
-            ),
-          )}
-        </div>
-        <Code>
-          {
-            'import { Button } from "@studio/ui"\nimport "@studio/ui/styles.css"\n\nexport function BrandExample() {\n  return (\n    <div className="light" style={{\n      "--action": "#213fa3",\n      "--on-action": "white",\n      "--radius": "6px"\n    } as React.CSSProperties}>\n      <Button type="submit">Save</Button>\n    </div>\n  )\n}'
-          }
-        </Code>
-      </section>
+
     </>
   );
 }
@@ -568,6 +547,7 @@ function Entry({ spec }: { spec: Spec }) {
 export function Library() {
   const [open, show] = useState(false),
     [term, search] = useState("");
+  const foundations = page[1] === "foundations";
   const spec = specs.find((s) => s.slug === page[1]);
   const results = sort(
     specs
@@ -575,15 +555,17 @@ export function Library() {
       .filter((s) => s.label.toLowerCase().includes(term.trim().toLowerCase())),
   );
   const menu: ReactNode = (
-    <nav aria-label="Component pages">
+    <nav aria-label="Design system pages">
       <a
         className="inline"
         href={root}
-        aria-current={!spec ? "page" : undefined}
+        aria-current={!spec && !foundations ? "page" : undefined}
       >
         <Rows3 size={17} />
-        Overview
+        Components
       </a>
+      <a className="inline" href={root+"foundations/"} aria-current={foundations ? "page" : undefined}><Layers size={17}/>Foundations</a>
+      {foundations && ["Color","Iconography","Shape and motion","Typography"].map((name)=><a className="foundationAnchor" key={name} href={"#"+(name==="Shape and motion"?"geometry":name.toLowerCase())}>{name}</a>)}
       <div className="kicker">Components</div>
       {results.map((s) => (
         <a
@@ -610,7 +592,7 @@ export function Library() {
             onClick={() => show(!open)}
           >
             <Layers size={17} />
-            Browse components
+            Browse library
             <ChevronRight size={16} />
           </Button>
           <div className={open ? "open" : ""}>
@@ -622,7 +604,7 @@ export function Library() {
             {menu}
           </div>
         </aside>
-        <main>{spec ? <Entry spec={spec} /> : <Intro />}</main>
+        <main>{foundations ? <Foundations/> : spec ? <Entry spec={spec} /> : <Intro />}</main>
       </div>
     </>
   );

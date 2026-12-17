@@ -23,6 +23,22 @@
   --action: var(--ink);
   --on-action: var(--surface);
   --focus: var(--orange-10);
+  --danger-fill: var(--red-3);
+  --danger-text: var(--red-11);
+  --info-fill: var(--blue-3);
+  --info-text: var(--blue-11);
+  --success-fill: var(--green-3);
+  --success-text: var(--green-11);
+  --warning-fill: var(--amber-3);
+  --warning-text: var(--amber-11);
+  --text-body: 14px;
+  --text-caption: 12px;
+  --text-label: 13px;
+  --text-metric: 38px;
+  --text-page: 34px;
+  --text-section: 19px;
+  --display-font: "DM Sans Variable", sans-serif;
+  --icon-stroke: 1.7;
   --radius: 8px;
   --ui-font: "Inter Variable", sans-serif;
 }
@@ -40,7 +56,7 @@
   .ui-segments button
 ) {
   font-family: var(--ui-font);
-  font-size: 14px;
+  font-size: var(--text-body);
   letter-spacing: -0.015em;
 }
 :where(.ui-button, .ui-switch, .ui-search button, .ui-segments button) {
@@ -87,7 +103,7 @@
 }
 .ui-button.small {
   border-radius: max(0px, calc(var(--radius) - 2px));
-  font-size: 13px;
+  font-size: var(--text-label);
   min-height: 34px;
   padding: 6px 12px;
 }
@@ -108,7 +124,7 @@
   height: 36px;
   flex: none;
   font-weight: 600;
-  font-size: 13px;
+  font-size: var(--text-label);
   background: var(--hover);
   color: var(--ink);
 }
@@ -128,7 +144,7 @@
   gap: 5px;
   border-radius: 6px;
   font-weight: 550;
-  font-size: 12px;
+  font-size: var(--text-caption);
   line-height: 18px;
   padding: 3px 8px;
   background: var(--soft);
@@ -146,20 +162,20 @@
   background: currentColor;
 }
 .ui-badge.danger {
-  background: var(--red-3);
-  color: var(--red-11);
+  background: var(--danger-fill);
+  color: var(--danger-text);
 }
 .ui-badge.warning {
-  background: var(--amber-3);
-  color: var(--amber-11);
+  background: var(--warning-fill);
+  color: var(--warning-text);
 }
 .ui-badge.info {
-  background: var(--blue-3);
-  color: var(--blue-11);
+  background: var(--info-fill);
+  color: var(--info-text);
 }
 .ui-badge.success {
-  background: var(--green-3);
-  color: var(--green-11);
+  background: var(--success-fill);
+  color: var(--success-text);
 }
 .ui-search {
   display: flex;
@@ -209,7 +225,7 @@
 .ui-segments button {
   border-radius: max(0px, calc(var(--radius) - 4px));
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-label);
   min-height: 33px;
   padding: 5px 12px;
 }
@@ -386,7 +402,7 @@ html:has(.ui-dialog[open]) {
   border-collapse: separate;
   border-spacing: 0;
   text-align: left;
-  font-size: 14px;
+  font-size: var(--text-body);
 }
 .ui-table :is(th, td) {
   padding-inline: 12px;
@@ -403,7 +419,7 @@ html:has(.ui-dialog[open]) {
   background: var(--soft);
   height: 40px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--text-caption);
   font-weight: 550;
 }
 .ui-table th button {

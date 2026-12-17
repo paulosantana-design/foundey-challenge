@@ -7,7 +7,7 @@ A first pass at a fulfillment dashboard. All names, status changes and records a
 ## Explore
 
 - [Design system](https://paulosantana-design.github.io/foundey-challenge/design-system/) · Interactive component pages, copyable TSX, props and accessibility guidance.
-- [Documentation](https://paulosantana-design.github.io/foundey-challenge/documentation/) · Problem framing, risks, assumptions, priorities and a [one-page PDF](public/fulfillment.pdf).
+- [Documentation](https://paulosantana-design.github.io/foundey-challenge/documentation/) · Problem framing, risks, assumptions, priorities and a [two-page submission PDF](public/fulfillment.pdf).
 - [Site](https://paulosantana-design.github.io/foundey-challenge/site/) · The dashboard opens on **My tasks**. Switch to **Team tasks**, find order #4821 and choose **Review**, then **Start review**. Return to **My tasks**, choose **Open** and **Finish review**. The resolved task offers **View details**, and **Recent activity** records the handoff. Reset the sample shift under **Settings**.
 
 ## Architecture
@@ -17,6 +17,12 @@ The catalog and the prototype import React components and semantic CSS variables
 The library accepts generic data, callbacks and content. It has no knowledge of fulfillment or Foundey. The host owns assignment, navigation, ranking, search results and task summaries. The ranked queue keeps urgency order. Other catalogs and navigation use alphabetical order. The sample shift lives in session storage. Appearance and density are browser preferences.
 
 [Radix Colors](https://www.radix-ui.com/colors) provides the light and dark scales. No project Figma file was supplied. The host loads DM Sans and Inter through Fontsource. Icons come from Lucide. The company mark comes from [Foundey](https://www.foundey.com). The [parcel](docs/cover.md) connects the cover to the first order. The initial exploration and implementation used AI assistance.
+
+## Submission
+
+[Foundations](https://paulosantana-design.github.io/foundey-challenge/design-system/foundations/) documents color aliases, typography, Lucide icons, corner radii and motion. The [submission PDF](https://paulosantana-design.github.io/foundey-challenge/fulfillment.pdf) includes direct links to the prototype, catalog, documentation and source.
+
+Paulo Santana led product framing, interaction and visual direction, reviewed working iterations and made the design decisions. Codex supported implementation, browser verification, documentation and PDF production. The project uses illustrative records. The proposed evaluation is a plan for research.
 
 ## Local development
 

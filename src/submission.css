@@ -1,0 +1,221 @@
+.submission {
+  max-width: 850px;
+  margin: 32px auto 64px;
+  padding: 0 16px;
+}
+.briefPage {
+  background: var(--surface);
+  margin-bottom: 24px;
+  padding: clamp(24px, 5vw, 54px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.briefHead,
+.briefFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.briefHead {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.briefHead img {
+  width: 80px;
+  height: auto;
+}
+.dark .briefHead img {
+  filter: invert(1);
+}
+.briefIntro {
+  margin: 28px 0 22px;
+}
+.briefTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-weight: 550;
+  font-size: 13px;
+}
+.briefTag::before {
+  content: "";
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--orange-9);
+}
+.briefIntro h1,
+.briefTitle {
+  font: 550 clamp(36px, 5vw, 56px)/0.99 var(--display-font);
+  letter-spacing: -0.06em;
+  margin: 12px 0 16px;
+}
+.briefIntro p {
+  font-size: 18px;
+  line-height: 1.45;
+  max-width: 60ch;
+}
+.briefFigure {
+  margin: 0 0 22px;
+}
+.briefFigure img {
+  width: 100%;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.briefFigure figcaption {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.briefColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.briefPage section h2,
+.briefPage section h3 {
+  font-size: 18px;
+  line-height: 1.22;
+  margin: 0 0 8px;
+}
+.briefPage section p,
+.briefFlow li {
+  line-height: 1.5;
+  font-size: 14px;
+}
+.briefFlow,
+.briefLinks {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.briefFlow ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.briefFlow li {
+  padding-left: 4px;
+  margin: 5px 0;
+  color: var(--muted);
+}
+.briefFlow strong {
+  color: var(--ink);
+}
+.decisionRows section {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 18px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.briefLinks > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+}
+.briefLinks a,
+.briefFoot a {
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.briefFoot {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+@media (max-width: 620px) {
+  .briefColumns,
+  .decisionRows section {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .briefColumns {
+    gap: 16px;
+  }
+  .briefHead span {
+    text-align: right;
+  }
+  .briefPage {
+    padding: 20px;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .submission {
+    padding: 0;
+    margin: 0;
+    max-width: none;
+  }
+  .briefPage {
+    border: 0;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+    break-after: page;
+  }
+  .briefPage:last-child {
+    break-after: auto;
+  }
+  .briefHead img {
+    width: 75px;
+  }
+  .briefHead,
+  .briefFoot {
+    font-size: 9pt;
+  }
+  .briefHead {
+    padding-bottom: 12px;
+  }
+  .briefIntro {
+    margin: 26px 0 20px;
+  }
+  .briefIntro h1,
+  .briefTitle {
+    font-size: 36pt;
+  }
+  .briefIntro p {
+    font-size: 12.5pt;
+  }
+  .briefColumns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .decisionRows section {
+    display: grid;
+    grid-template-columns: 137px 1fr;
+    gap: 14px;
+    padding: 13px 0;
+  }
+  .briefPage section h2,
+  .briefPage section h3 {
+    font-size: 13pt;
+  }
+  .briefPage section p,
+  .briefFlow li {
+    font-size: 10.2pt;
+    line-height: 1.48;
+  }
+  .briefPage .downloadBrief {
+    display: none;
+  }
+}

@@ -121,6 +121,11 @@ try {
         assert(await btn("Save changes").isDisabled());
       }
     }
+    await p.goto(root + "design-system/foundations/");
+    await p.getByRole("heading", {name:"Foundations", exact:true}).waitFor();
+    for (const name of ["Color", "Iconography", "Typography"]) assert(await p.getByRole("heading",{name,exact:true}).isVisible());
+    assert.equal(await p.locator(".colorGrid > div").count(),18);
+    await check();
     console.log(width, "px passed");
     await p.close();
   }

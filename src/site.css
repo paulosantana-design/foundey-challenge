@@ -4,7 +4,7 @@
 body {
   background: var(--page);
   color: var(--ink);
-  font: 14px/1.5 var(--ui-font);
+  font: var(--text-body)/1.5 var(--ui-font);
   letter-spacing: -0.018em;
   -webkit-font-smoothing: antialiased;
 }
@@ -45,7 +45,7 @@ button {
 }
 svg {
   flex: none;
-  stroke-width: 1.7;
+  stroke-width: var(--icon-stroke);
 }
 p {
   color: var(--muted);
@@ -83,7 +83,7 @@ p {
   max-width: 1600px;
   margin: auto;
   padding: clamp(30px, 5.8vh, 76px) 7vw 4.5vh;
-  font-family: "DM Sans Variable", sans-serif;
+  font-family: var(--display-font);
   font-size: 16px;
 }
 .cover header,

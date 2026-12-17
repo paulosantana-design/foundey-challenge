@@ -42,6 +42,7 @@ for (const name of ["index-bsINRokI.css", "index-B7FzGhym.css"]) {
 for (const route of [
   "documentation",
   "design-system",
+  "design-system/foundations",
   "site",
   ...components.map((s) => "design-system/" + s),
   ...views.map((s) => "site/" + s),

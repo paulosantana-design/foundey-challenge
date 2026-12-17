@@ -2,11 +2,39 @@ import { chromium } from "playwright-core";
 import { mkdirSync } from "node:fs";
 const live = process.argv.includes("live");
 const base =
+  process.env.BASE_URL ||
   (live ? "https://paulosantana-design.github.io" : "http://127.0.0.1:4173") +
-  "/foundey-challenge/";
+    "/foundey-challenge/";
 const dir = process.env.REVIEW_DIR || "review";
 mkdirSync(dir, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome", headless: true });
+if (!live && (process.argv.length === 2 || process.argv.includes("doc"))) {
+  const detail = await browser.newPage({
+    viewport: { width: 1150, height: 820 },
+    deviceScaleFactor: 2,
+    reducedMotion: "reduce",
+  });
+  await detail.goto(base + "site/");
+  await detail.getByRole("button", { name: "Team tasks", exact: true }).click();
+  await detail.evaluate(() => document.fonts.ready);
+  const panel = detail
+    .locator("section.panel")
+    .filter({
+      has: detail.getByRole("heading", { name: "Tasks", exact: true }),
+    });
+  const box = await panel.boundingBox();
+  const row = await panel.locator("tbody tr").nth(2).boundingBox();
+  await detail.screenshot({
+    path: "public/task-handoff.png",
+    clip: {
+      x: box.x,
+      y: box.y,
+      width: box.width,
+      height: row.y + row.height - box.y,
+    },
+  });
+  await detail.close();
+}
 const page = await browser.newPage({ reducedMotion: "reduce" });
 page.on("pageerror", (e) => console.error(e));
 for (const [name, path, width, height, dark] of [
@@ -33,20 +61,25 @@ for (const [name, path, width, height, dark] of [
       .click();
   await page.locator("main").waitFor({ timeout: 6000 });
   await page.evaluate(() => document.fonts.ready);
+  if (name === "doc" && !live) {
+    await page.route("**/task-handoff.png", (route) =>
+      route.fulfill({
+        path: "public/task-handoff.png",
+        contentType: "image/png",
+      }),
+    );
+    await page.reload();
+    await page.evaluate(() => document.fonts.ready);
+  }
   await page.evaluate(() =>
     Promise.all(Array.from(document.images, (img) => img.decode())),
   );
   if (!path) await page.locator(".parcel.ready").waitFor();
   await page.screenshot({ path: dir + "/" + name + ".png", fullPage: true });
   if (name === "doc" && !live) {
-    await page
-      .locator(".paper footer a")
-      .evaluate(
-        (a) =>
-          (a.href =
-            "https://paulosantana-design.github.io/foundey-challenge/site/"),
-      );
+    await page.evaluate(() => { document.title = "Amazon Fulfillment | Product Designer Challenge | Paulo Santana"; });
     await page.pdf({
+      tagged: true,
       path: "public/fulfillment.pdf",
       printBackground: true,
       preferCSSPageSize: true,

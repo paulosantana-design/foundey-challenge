@@ -4,6 +4,8 @@
 @import "@radix-ui/colors/red-dark.css";
 @import "@radix-ui/colors/amber.css";
 @import "@radix-ui/colors/amber-dark.css";
+@import "@radix-ui/colors/blue.css";
+@import "@radix-ui/colors/blue-dark.css";
 @import "@radix-ui/colors/green.css";
 @import "@radix-ui/colors/green-dark.css";
 @import "@radix-ui/colors/orange.css";
@@ -149,6 +151,10 @@
 .ui-badge.warning {
   background: var(--amber-3);
   color: var(--amber-11);
+}
+.ui-badge.info {
+  background: var(--blue-3);
+  color: var(--blue-11);
 }
 .ui-badge.success {
   background: var(--green-3);

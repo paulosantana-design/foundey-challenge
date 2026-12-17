@@ -475,15 +475,6 @@ export function Operations() {
                 <div className="between panelTitle">
                   <h2>Tasks</h2>
                   <div className="taskControls">
-                    <SegmentedControl
-                      label="Task scope"
-                      options={roles}
-                      value={role}
-                      onChange={(v) => {
-                        change(v);
-                        setQueuePage(1);
-                      }}
-                    />
                     <Dropdown
                       label="Sort queue"
                       value={ordering}
@@ -494,6 +485,15 @@ export function Operations() {
                       ]}
                       onChange={(v) => {
                         setOrdering(v);
+                        setQueuePage(1);
+                      }}
+                    />
+                    <SegmentedControl
+                      label="Task scope"
+                      options={roles}
+                      value={role}
+                      onChange={(v) => {
+                        change(v);
                         setQueuePage(1);
                       }}
                     />

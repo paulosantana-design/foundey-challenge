@@ -8,7 +8,7 @@ import {
 } from "react";
 import { Search, X } from "lucide-react";
 
-export type Tone = "danger" | "neutral" | "success" | "warning";
+export type Tone = "danger" | "info" | "neutral" | "success" | "warning";
 export function Badge({
   children,
   dot = false,

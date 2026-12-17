@@ -71,14 +71,14 @@ const specs: Spec[] = [
     icon: BadgeCheck,
     intro: "Give short status labels a consistent visual weight.",
     apply:
-      "Use neutral for categories, warning for pending work, danger for a blocker and success for a completed action.",
+      "Use info for active work, neutral for categories, warning for pending work, danger for a blocker and success for a completed action.",
     access: "Include the status in text. Keep actions in a separate Button.",
-    choices: ["Danger", "Neutral", "Success", "Warning"],
+    choices: ["Danger", "Info", "Neutral", "Success", "Warning"],
     defaultValue: "Neutral",
     props: [
       ["children", "ReactNode", "Required"],
       ["dot", "boolean", "false"],
-      ["tone", "danger | neutral | success | warning", "neutral"],
+      ["tone", "danger | info | neutral | success | warning", "neutral"],
     ],
     example: (v) => '<Badge dot tone="' + v + '">' + statuses[v] + "</Badge>",
   },
@@ -273,6 +273,7 @@ const specs: Spec[] = [
 const statuses: Record<string, string> = {
   neutral: "Standard",
   danger: "Blocked",
+  info: "In progress",
   warning: "Pending",
   success: "Complete",
 };

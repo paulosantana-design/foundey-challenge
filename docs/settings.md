@@ -31,3 +31,7 @@ The dashboard opens on My tasks. Paulo requested that scope belong to the Tasks 
 Paulo found the header too dark, the scroll unnecessary and the scope switch abrupt. Blend the header toward the surface, fit the content when space permits and slide one selection highlight between adjacent choices. Honor reduced motion.
 
 Paulo referenced compact status labels with a leading dot and requested a smaller marker. Use a 5px circular dot in the label color for work status. Preserve the status text and reserve green for resolved work.
+
+Paulo revised the Actions column alignment. Keep the column pinned on the right, align its header and button boxes to the same left edge, and give all buttons the same width across pages. Left-align button labels. This supersedes the earlier right-alignment direction.
+
+The Tasks toolbar places sorting on the left of the scope switch. Paulo requested equal optical height and a shared centerline. In progress uses blue, Open uses neutral gray and Resolved uses green.

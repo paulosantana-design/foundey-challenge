@@ -799,8 +799,12 @@ html:has(.reviewDrawer[open]) {
   height: 28px;
   color: var(--muted);
 }
-.ops .ui-table td .ui-button {
-  min-width: 70px;
+.ops .ui-table [data-col="Actions"] {
+  text-align: start;
+}
+.ops .ui-table [data-col="Actions"] .ui-button {
+  inline-size: 9rem;
+  justify-content: flex-start;
 }
 @media (max-width: 500px) {
   .panelTitle {
@@ -858,6 +862,7 @@ html:has(.reviewDrawer[open]) {
   gap: 12px;
   flex-wrap: wrap;
 }
+.taskControls .ui-dropdown > button { min-height: 42px; }
 .taskControls .ui-segments {
   position: relative;
   isolation: isolate;

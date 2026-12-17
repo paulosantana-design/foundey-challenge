@@ -2,7 +2,7 @@ import { UserRound } from "lucide-react";
 
 import { Avatar, Badge, Button, Table } from "@studio/ui";
 import type { Item } from "./operations";
-const columns = ["Items", "Due", "Status", "Owner", "Action"] as const;
+const columns = ["Items", "Due", "Status", "Owner", "Actions"] as const;
 type Column = (typeof columns)[number];
 const storeKey = "foundey-challenge-columns-v1";
 const titles: Record<string, string> = {
@@ -74,7 +74,7 @@ export function WorkTable({
       );
     if (col === "Status")
       return (
-        <Badge dot tone={item.done ? "success" : "neutral"}>
+        <Badge dot tone={item.done ? "success" : item.owner ? "info" : "neutral"}>
           {item.done ? "Resolved" : item.owner ? "In progress" : "Open"}
         </Badge>
       );
@@ -92,7 +92,7 @@ export function WorkTable({
       columns={columns}
       storageKey={storeKey}
       pinnedStart="Items"
-      pinnedEnd="Action"
+      pinnedEnd="Actions"
       reorderable
       density={compact ? "compact" : "comfortable"}
       rows={items.map((item) => ({
